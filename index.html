@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Casita Brewing Company · Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=Antonio:wght@500;600&family=Barlow+Condensed:wght@500;600&display=swap">
+<style>
+/* Direction D, The Livery: night for the hero film, daylight limewash for the chapters below. The hero is a pinned, scroll-scrubbed film drawn to a canvas. */
+:root{
+  --night:#15100c;--night2:#1d1610;--ink:#f1e9dc;--soft:#c9bba6;--lamp:#f3b54a;--brick:#8a4630;--slate:#26404a;--bar:#a3392b;--line:rgba(241,233,220,.14);--ink-rgb:241,233,220;--on-lamp:#1a120a;
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;--body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--sign:"Antonio","Arial Narrow",sans-serif;--nav:"Barlow Condensed","Arial Narrow",sans-serif;
+  --gx:max(20px,env(safe-area-inset-left,0px));--gxr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:dark}
+html{background:var(--night)}
+body{background:var(--night);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--night)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:.95;text-wrap:balance}
+p{margin:0}
+em{font-style:italic;color:var(--lamp)}
+a{color:inherit}
+.kick{font:600 11px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--lamp)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--body);padding:14px 20px;border-radius:999px;background:var(--lamp);color:var(--on-lamp);text-decoration:none;white-space:nowrap;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(241,233,220,.45)}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+
+/* top bar */
+.top{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:50;display:flex;align-items:center;gap:24px;padding:18px var(--gxr) 18px var(--gx);background:linear-gradient(180deg,rgba(21,16,12,.7),rgba(21,16,12,0))}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.brand svg{width:auto;height:30px;aspect-ratio:330/353}
+.brand img{display:block;height:19px;width:auto}
+.top nav{display:flex;gap:26px;font:500 16px/1 var(--nav);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-left:auto}
+.top nav a{text-decoration:none}.top nav a:hover{color:var(--ink)}
+.open{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);white-space:nowrap}
+.open i{width:7px;height:7px;border-radius:50%;background:#7fd19b;box-shadow:0 0 0 4px rgba(127,209,155,.18)}
+.reach{display:flex;align-items:center;gap:20px;padding-left:22px;border-left:1px solid rgba(241,233,220,.2);font:500 16px/1 var(--nav);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.reach a,.dock a{display:inline-flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none}
+.reach a:hover{color:var(--lamp)}
+.reach svg,.dock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;flex:none}
+.reach svg{color:var(--lamp)}
+.dock{display:none}
+@media (max-width:1180px){.reach a:last-child{display:none}}
+@media (max-width:900px){
+  .reach{display:none}
+  .dock{position:fixed;z-index:55;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(21,16,12,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 -1px 0 rgba(241,233,220,.14)}
+  .dock a{justify-content:center;gap:9px;min-height:48px;border-radius:999px;font:600 17px/1 var(--nav);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(241,233,220,.4)}
+  .dock a:last-child{background:#f3b54a;color:#1a120a;box-shadow:none}
+  .dock svg{width:18px;height:18px}
+  footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+}
+.top .btn{padding:11px 17px;font:600 16px/1 var(--nav);letter-spacing:.1em;text-transform:uppercase}
+.top{transition:background .4s,backdrop-filter .4s}
+.top.solid{background:rgba(21,16,12,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+
+/* hero */
+.hero{position:relative;height:760vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0a08}
+.box{position:absolute;transform-origin:50% 38%;will-change:transform}
+.box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grade{filter:saturate(.8) contrast(1.08) brightness(.86) sepia(.22)}
+.weave{position:absolute;left:0;top:0;white-space:nowrap;font:400 100px/.86 var(--display);color:var(--ink);letter-spacing:-.01em;text-shadow:0 2px 40px rgba(0,0,0,.25);will-change:transform}
+.weave em{color:var(--lamp)}
+.weave span{display:block;width:max-content;will-change:transform}
+.weave .l2{margin-left:.55em}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(10,7,5,.55) 100%),linear-gradient(180deg,rgba(10,7,5,.35),transparent 22%,transparent 62%,rgba(10,7,5,.7))}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+.lens{position:absolute;inset:0}
+.film{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+
+/* The ending: Casita's mark lands on the footage, the footage pours into it, then the word arrives and flips */
+/* after the logo lands: overhead nights at Casita behind it */
+.nights{position:absolute;inset:0;opacity:0;pointer-events:none;background:#14100c}
+.nights video,.nights img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nights .nx{position:absolute;inset:0;background:radial-gradient(46% 34% at 50% 80%,rgba(14,9,5,.66),transparent 80%),radial-gradient(48% 50% at 50% 44%,rgba(14,9,5,.5),rgba(14,9,5,.16) 70%),linear-gradient(180deg,rgba(14,9,5,.45),rgba(14,9,5,.1) 22%,rgba(14,9,5,.1) 70%,rgba(14,9,5,.55)),radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(8,6,4,.6) 100%)}
+.lockup{--hh:min(36vh,22vw);position:absolute;inset:0 0 13vh;display:flex;align-items:center;justify-content:center;gap:calc(var(--hh)*.16);pointer-events:none;z-index:3}
+.pair{display:flex;align-items:flex-end;gap:inherit}
+.markbox{position:relative;flex:none;height:var(--hh);width:calc(var(--hh)*330/353)}
+.markbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mark .hfill{fill:#f1e9dc}
+.mark .hline{fill:none;stroke:#f1e9dc;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.mark .rim{fill:#15100c}.mark .beer{fill:#eeb526}
+.flip{position:relative;flex:none;height:calc(var(--hh)*.615);margin-bottom:0;perspective:900px}
+.flip .w{position:absolute;left:0;top:50%;transform-origin:50% 50%;backface-visibility:hidden;white-space:nowrap;display:block}
+.flip img.w{height:calc(var(--hh)*.4);width:auto;margin-top:calc(var(--hh)*-.2)}
+.flip span.w{font:400 calc(var(--hh)*.56)/1 var(--display);margin-top:calc(var(--hh)*-.31);letter-spacing:-.01em;color:var(--ink)}
+.flip .w{opacity:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(0deg,rgba(13,9,6,.92) 0%,rgba(13,9,6,.7) 34%,rgba(13,9,6,0) 68%),linear-gradient(90deg,rgba(13,9,6,.55),rgba(13,9,6,0) 60%)}
+.cap{position:absolute;left:var(--gx);bottom:max(96px,12vh);max-width:min(620px,80vw);opacity:0}
+.cap .kick{margin-bottom:12px}
+.cap h2{font-size:clamp(40px,6.4vw,88px)}
+.pour{position:absolute;right:var(--gxr);top:20vh;text-align:right;opacity:0}
+.pour h2{font-size:clamp(52px,9vw,140px)}
+.intro{position:absolute;left:var(--gx);bottom:max(40px,6vh);display:flex;flex-direction:column;gap:10px;max-width:440px}
+.intro p{color:var(--soft);font-size:15px}
+.cue{display:flex;align-items:center;gap:10px;font:600 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.cue i{width:1px;height:34px;background:linear-gradient(var(--lamp),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.final{position:absolute;left:var(--gx);right:var(--gxr);bottom:max(48px,7vh);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:24px;opacity:0;z-index:4}
+.final .copy{grid-column:2;align-items:center;text-align:center}
+.final .tonight{grid-column:3;justify-self:end}
+.final .copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.final p{color:var(--soft);max-width:46ch;font-size:17px}
+.final .btns{display:flex;flex-wrap:wrap;gap:10px}
+.tonight{border-left:2px solid var(--lamp);padding:4px 0 4px 14px;font-size:14px;color:var(--soft);max-width:240px}
+.tonight b{display:block;color:var(--ink);font:400 24px/1.1 var(--display)}
+
+/* chapter rail */
+.rail{position:absolute;right:var(--gxr);bottom:max(40px,6vh);display:flex;flex-direction:column;gap:9px;align-items:flex-end;font:600 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:rgba(241,233,220,.38)}
+.rail li{list-style:none;display:flex;align-items:center;gap:10px;transition:color .3s}
+.rail li::after{content:"";width:18px;height:1px;background:currentColor;transition:width .3s}
+.rail li.on{color:var(--lamp)}.rail li.on::after{width:36px}
+.rail ol{margin:0;padding:0;display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+.credit{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;width:max-content;max-width:calc(100% - 40px);text-align:center;font-size:11px;line-height:1.4;color:rgba(241,233,220,.45)}
+.loadbar{position:absolute;left:0;top:0;height:2px;background:var(--lamp);width:0;transition:width .2s,opacity .6s;z-index:5}
+
+/* ===== Below the hero: the rest of the night, told as numbered chapters like the hero's film.
+   Casita's grammar: a slate line opens each chapter (number · name · a fact); scenes run full-bleed;
+   numbers and times are set in the sign face; the page never uses the "label, headline, paragraph, ruled list" stack. ===== */
+.ch{position:relative;z-index:2;background:var(--night)}
+.pad{padding-left:var(--gx);padding-right:var(--gxr)}
+.slate{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:18px;padding-top:22px;padding-bottom:14px;border-bottom:1px solid var(--line);font:600 11px/1.2 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.slate .no{font:600 13px/1 var(--sign);letter-spacing:.08em;color:var(--lamp)}
+.slate .fact{color:rgba(var(--ink-rgb),.5);text-align:right}
+.big{font:400 clamp(52px,8.4vw,138px)/.9 var(--display);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.note{font-size:12px;line-height:1.5;color:rgba(var(--ink-rgb),.45)}
+.ph{filter:saturate(.86) contrast(1.05) brightness(.9) sepia(.1)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+
+/* Daylight: below the hero most chapters sit on limewash and plaster, lit like the room at 4pm.
+   The night tokens come back wherever a photo sits behind the type (tap bays, the event room, the slate board, the footer). */
+.day{--night:#f3ebdd;--night2:#e9dcc6;--ink:#2a1d14;--ink-rgb:42,29,20;--soft:#65503f;--lamp:#a8432a;--on-lamp:#fbf5ea;--line:rgba(42,29,20,.16);background:var(--night);color:var(--ink);color-scheme:light}
+.day.alt{background:var(--night2)}
+.wall,.hire,.tonight-ch,footer{--night:#15100c;--night2:#1d1610;--ink:#f1e9dc;--ink-rgb:241,233,220;--soft:#c9bba6;--lamp:#f3b54a;--on-lamp:#1a120a;--line:rgba(241,233,220,.14);color:var(--ink);color-scheme:dark}
+.day .ph{filter:saturate(.95) contrast(1.02) sepia(.06)}
+.day .btn.ghost{box-shadow:inset 0 0 0 1px rgba(42,29,20,.4)}
+.day .st{color:#2f7a4c}
+.day .wall{border-color:transparent}
+
+/* 01 · The tap wall: one bay per tap, the label art is the bay. Hover or tap a bay to pull it forward */
+.wallhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(28px,3vw,40px)}
+.wallhead p{color:var(--soft);max-width:34ch;font-size:15px}
+.wall{display:flex;height:min(74vh,700px);min-height:460px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tapb{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border:0;border-right:1px solid var(--line);padding:0;margin:0;background:var(--night2);color:var(--ink);text-align:left;cursor:pointer;transition:flex-grow .8s cubic-bezier(.65,0,.35,1)}
+.tapb:last-child{border-right:0}
+.tapb.on{flex-grow:4.2}
+.tapb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.8) brightness(.85);transform:scale(1.06);transition:opacity .8s,filter .8s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tapb.on img{opacity:1;filter:none;transform:scale(1)}
+.tapb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,9,6,.92) 0%,rgba(13,9,6,.35) 42%,rgba(13,9,6,0) 70%);pointer-events:none}
+.tapb .no{position:absolute;left:16px;top:16px;z-index:1;font:600 14px/1 var(--sign);letter-spacing:.08em;color:rgba(var(--ink-rgb),.6)}
+.tapb.on .no{color:var(--lamp)}
+.tapb .vn{position:absolute;left:50%;bottom:22px;z-index:1;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:500 clamp(18px,1.5vw,22px)/1 var(--sign);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;transition:opacity .4s}
+.tapb.on .vn{opacity:0}
+.tapb .info{position:absolute;left:24px;right:24px;bottom:22px;z-index:1;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tapb.on .info{opacity:1;transform:none;transition-delay:.35s}
+.tapb .info b{font:400 clamp(30px,3vw,46px)/1 var(--display);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tapb .info span{color:var(--soft);font-size:15px}
+.st{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#9ed9b1}
+.st i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.cond{color:var(--lamp)}.st.ferm{color:#e39a7d}
+.tapb .plain{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(60px,6vw,96px)/1 var(--sign);color:rgba(var(--ink-rgb),.06)}
+.wallfoot{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-top:16px;padding-bottom:clamp(80px,10vw,130px);color:var(--soft);font-size:14px}
+
+/* 02 · Tonight: the one line that matters, in sign type; the rest of the week as a two-column ledger */
+.tonight-ch{background:var(--slate);background:linear-gradient(170deg,#3b6474,#2b4c58)}
+.tonight-ch .slate{border-color:rgba(var(--ink-rgb),.22)}
+.tnt{padding-top:clamp(48px,6vw,80px)}
+.tnt .lab{font:600 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--lamp)}
+.tnt .line{font:600 clamp(54px,10.5vw,176px)/.88 var(--sign);text-transform:uppercase;letter-spacing:-.005em;margin:14px 0 0;text-wrap:balance}
+.tnt .line em{font-style:normal;color:var(--lamp)}
+.tnt .sub{margin-top:18px;font:400 clamp(20px,2vw,26px)/1.3 var(--display);color:rgba(var(--ink-rgb),.85);max-width:40ch}
+.ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:clamp(48px,6vw,80px);padding-bottom:clamp(64px,8vw,110px)}
+.ledger ol{list-style:none;margin:0;padding:0}
+.ledger li{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(var(--ink-rgb),.2);font:500 clamp(18px,1.7vw,23px)/1.2 var(--sign);text-transform:uppercase;letter-spacing:.02em}
+.ledger li .d{color:rgba(var(--ink-rgb),.5)}
+.ledger li .tm{font:600 13px/1 var(--body);color:rgba(var(--ink-rgb),.7)}
+.ledger li.today{color:var(--lamp)}.ledger li.today .d{color:var(--lamp)}
+.ledger li.off{color:rgba(var(--ink-rgb),.38)}
+.ledger .extra{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;padding-top:18px;border-top:1px solid rgba(var(--ink-rgb),.2);color:rgba(var(--ink-rgb),.8);font-size:15px}
+.ledger .extra b{font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lamp);margin-right:10px}
+
+/* 03 · Walk the building: a pinned sideways walk along South Street (native swipe on phones) */
+.walk{overflow:hidden}
+.walk .slate{position:relative;z-index:2}
+.track{display:flex;align-items:stretch;gap:clamp(16px,2vw,28px);height:calc(100vh - 140px);height:calc(100svh - 140px);min-height:480px;padding:clamp(24px,3vw,40px) var(--gxr) clamp(24px,3vw,40px) var(--gx);will-change:transform}
+.pn{flex:none;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;margin:0}
+.pn.txt{width:min(36vw,520px)}
+.pn.txt p{color:var(--soft);font-size:17px;max-width:36ch}
+.pn.wide{width:min(64vw,1000px)}
+.pn.sq{width:min(30vw,440px)}
+.pn.sq.lo{justify-content:flex-end;padding-top:12vh}
+.pn.sq.hi{justify-content:flex-start}
+.pn .im{position:relative;overflow:hidden;border-radius:4px;flex:1 1 auto;min-height:0}
+.pn.sq .im{flex:none;aspect-ratio:1}
+.pn .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pn figcaption{display:flex;gap:12px;align-items:baseline;font-size:13px;color:var(--soft)}
+.pn figcaption b{font:600 12px/1 var(--sign);letter-spacing:.08em;color:var(--lamp)}
+.pn.fam{width:min(52vw,820px)}
+.pn.fam .im{flex:none;aspect-ratio:1400/778}
+.walkbar{position:absolute;left:var(--gx);right:var(--gxr);bottom:18px;height:1px;background:var(--line);z-index:2}
+.walkbar i{position:absolute;inset:0;background:var(--lamp);transform:scaleX(0);transform-origin:left}
+
+/* 04 · Overheard: every quote on the wall at once, set at different sizes like a crowded room */
+.over{padding-bottom:clamp(80px,10vw,140px)}
+.qwall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);margin-top:clamp(44px,5vw,72px);align-items:start}
+.qwall figure{margin:0;display:flex;flex-direction:column;gap:12px;transition:opacity .4s}
+.qwall:hover figure{opacity:.4}.qwall figure:hover{opacity:1}
+.qwall blockquote{margin:0;font-family:var(--display);line-height:1.12;text-wrap:balance}
+.qwall figcaption{font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.qwall figcaption span{color:rgba(var(--ink-rgb),.4);margin-left:8px}
+.q1{grid-column:1/9;font-size:clamp(34px,4.6vw,66px)}
+.q2{grid-column:9/13;font-size:clamp(20px,1.8vw,25px);margin-top:12px!important}
+.q3{grid-column:2/7;font-size:clamp(22px,2.2vw,30px)}
+.q4{grid-column:8/13;font-size:clamp(26px,2.8vw,38px)}
+.q5{grid-column:1/6;font-size:clamp(22px,2.2vw,30px)}
+.q6{grid-column:7/12;font-size:clamp(20px,1.9vw,26px)}
+.qwall .q1 blockquote,.qwall .q4 blockquote{color:var(--ink)}
+.qwall blockquote em{font-style:italic}
+
+/* 05 · Private events: the room itself as the backdrop; a three-question inquiry instead of a long form */
+.hire{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hire .bg{position:absolute;inset:-8% 0;}
+.hire .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hire .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,9,6,.82) 0%,rgba(13,9,6,.58) 40%,rgba(13,9,6,.12) 75%,rgba(13,9,6,.25) 100%),linear-gradient(0deg,rgba(13,9,6,.5),transparent 40%)}
+.hire .slate{position:relative;z-index:1}
+.hire .body{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
+.terms{margin-top:28px;font:500 clamp(17px,1.6vw,21px)/1.5 var(--sign);text-transform:uppercase;letter-spacing:.03em;color:rgba(var(--ink-rgb),.85)}
+.terms b{color:var(--lamp);font-weight:600}
+.terms span{display:inline-block;margin-right:20px;white-space:nowrap}
+.hire .body p.copy{margin-top:20px;color:var(--soft);font-size:17px;max-width:42ch}
+.steps{background:rgba(21,16,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(var(--ink-rgb),.14);border-radius:6px;padding:clamp(22px,3vw,34px);min-width:0}
+.steps .prog{display:flex;justify-content:space-between;align-items:center;font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.steps .bar{height:1px;background:var(--line);margin:14px 0 24px;position:relative}
+.steps .bar i{position:absolute;inset:0;background:var(--lamp);transform:scaleX(.333);transform-origin:left;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.step{display:none;flex-direction:column;gap:18px}
+.step.on{display:flex;animation:stepin .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes stepin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.step h3{font-size:clamp(28px,2.6vw,36px)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:500 14px/1 var(--body);padding:11px 15px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.3);background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.opts button:hover{border-color:var(--ink)}
+.opts button[aria-pressed="true"]{background:var(--lamp);border-color:var(--lamp);color:var(--on-lamp)}
+.step label{display:flex;flex-direction:column;gap:8px;font:600 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.step .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.step input{font:400 16px/1.4 var(--body);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(var(--ink-rgb),.3);border-radius:0;padding:8px 0 10px;width:100%;min-width:0}
+.step input:focus{outline:none;border-color:var(--lamp)}
+.nav2{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.linkish{background:none;border:0;color:var(--soft);font:500 14px/1 var(--body);cursor:pointer;padding:8px 0}
+.done{font:400 clamp(24px,2.2vw,30px)/1.25 var(--display)}
+.msg{font-size:14px;color:var(--lamp);min-height:1.4em}
+
+/* 06 · Find us: the live sign, the photo running off the edge, the phone number as the headline */
+.find{padding-bottom:clamp(40px,5vw,64px)}
+.sign2{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 22px;padding-top:clamp(48px,6vw,80px)}
+.sign2 .state{font:600 clamp(64px,11vw,184px)/.85 var(--sign);text-transform:uppercase;letter-spacing:-.005em}
+.sign2 .state.shut{color:rgba(var(--ink-rgb),.55)}
+.sign2 .till{font:400 clamp(26px,3vw,44px)/1.1 var(--display);color:var(--lamp)}
+.findgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);margin-top:clamp(40px,5vw,64px);align-items:stretch}
+.findgrid .left{display:flex;flex-direction:column;gap:26px;min-width:0}
+.addr b{display:block;font:400 clamp(28px,2.6vw,36px)/1.15 var(--display)}
+.addr span{display:block;margin-top:8px;color:var(--soft)}
+.hrs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font:500 16px/1.3 var(--sign);text-transform:uppercase;letter-spacing:.03em;color:rgba(var(--ink-rgb),.7)}
+.hrs li{display:contents}
+.hrs li.today span{color:var(--lamp)}
+.edge{margin-right:calc(-1 * var(--gxr));position:relative;overflow:hidden;border-radius:4px 0 0 4px;min-height:420px}
+.edge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.edge figcaption{position:absolute;left:16px;bottom:14px;font-size:12px;color:#f1e9dc;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.phoneline{margin-top:clamp(64px,8vw,110px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(18px,2.4vw,30px) 0;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+.phoneline .num{font:600 clamp(54px,11.2vw,186px)/.9 var(--sign);letter-spacing:.01em;user-select:all;white-space:nowrap}
+.phoneline .side{display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--soft);font-size:14px;max-width:24ch}
+.chip{font:600 12px/1 var(--body);padding:9px 12px;border-radius:999px;border:0;background:rgba(var(--ink-rgb),.1);color:var(--ink);cursor:pointer}
+.chip:hover{background:rgba(var(--ink-rgb),.18)}
+.know{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(24px,4vw,56px);margin-top:clamp(56px,7vw,96px)}
+.know div{display:flex;flex-direction:column;gap:8px}
+.know b{font:600 12px/1.2 var(--sign);letter-spacing:.1em;text-transform:uppercase;color:var(--lamp)}
+.know p{color:var(--soft);font-size:15px}
+
+/* 07 · Before you go */
+.go{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:start;padding-top:clamp(56px,7vw,90px);padding-bottom:clamp(64px,8vw,110px)}
+.go h3{font-size:clamp(34px,3.4vw,48px)}
+.go div b{display:block;font:600 15px/1.2 var(--sign);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.go div p{color:var(--soft);font-size:15px}
+
+/* footer */
+.bartop{position:relative;z-index:2;height:6px;background:var(--lamp);margin:0}
+footer{position:relative;z-index:2;background:#5a261b;padding:clamp(56px,7vw,88px) var(--gxr) 40px var(--gx);color:var(--soft);font-size:14px}
+.foot{max-width:none;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot .bigf{font:400 clamp(40px,5vw,72px)/.95 var(--display);color:var(--ink)}
+.foot b{display:block;color:var(--ink);font:600 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
+.fine{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:rgba(var(--ink-rgb),.45);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (max-width:900px){
+  .wall{height:auto;min-height:0;overflow-x:auto;scroll-snap-type:x mandatory;border-bottom:0}
+  .tapb{flex:0 0 78vw;height:62vh;min-height:380px;scroll-snap-align:start}
+  .tapb img{opacity:1;filter:none;transform:none}
+  .tapb .vn{display:none}
+  .tapb .info{opacity:1;transform:none}
+  .tapb .info b{white-space:normal}
+  .ledger{grid-template-columns:minmax(0,1fr)}
+  .track{height:auto;min-height:0;overflow-x:auto;scroll-snap-type:x mandatory}
+  .pn{scroll-snap-align:start}
+  .pn.txt{width:78vw}.pn.wide{width:86vw;height:56vh}.pn.sq{width:66vw}.pn.fam{width:86vw}
+  .pn.sq.lo{padding-top:0}
+  .walkbar{display:none}
+  .qwall{grid-template-columns:minmax(0,1fr)}
+  .qwall figure{grid-column:1!important;margin-top:0!important}
+  .q1{font-size:clamp(30px,8vw,44px)}
+  .hire .body{grid-template-columns:minmax(0,1fr)}
+  .hire .veil{background:linear-gradient(0deg,rgba(13,9,6,.9) 0%,rgba(13,9,6,.62) 55%,rgba(13,9,6,.25) 100%)}
+  .findgrid{grid-template-columns:minmax(0,1fr)}
+  .edge{margin-left:calc(-1 * var(--gx));border-radius:0;min-height:300px}
+  .know{grid-template-columns:minmax(0,1fr)}
+  .go{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot>div:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .slate{grid-template-columns:auto minmax(0,1fr)}
+  .slate .fact{display:none}
+  .step .two{grid-template-columns:minmax(0,1fr)}
+  .phoneline .num{font-size:15.5vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .tapb,.tapb img,.tapb .info{transition:none}
+  .track{overflow-x:auto}
+}
+
+@media (max-width:900px){
+  .top nav{display:none}
+  .open{margin-left:auto}
+  .final{grid-template-columns:1fr}
+  .final .copy{grid-column:1}
+  .tonight{display:none}
+  .inner{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:560px){
+  .open{display:none}
+  .top .btn{margin-left:auto}
+  .rail{display:none}
+  .pour{right:auto;left:var(--gx);top:16vh;text-align:left}
+  .intro p{font-size:14px}
+  .lockup{--hh:min(24vh,40vw);inset:0 0 26vh;gap:calc(var(--hh)*.14)}
+  .pair{flex-direction:column;align-items:center}
+  .flip{height:calc(var(--hh)*.5)}
+  .flip span.w{font-size:15vw;margin-top:-8.3vw}
+  .final p{font-size:15px}
+}
+/* reduced motion: no pin, no film, the finished frame only */
+@media (prefers-reduced-motion:reduce){
+  .hero{height:auto}
+  .stage{position:relative;height:100svh}
+  .box,.cap,.pour,.rail,.intro,.mark .hline{display:none}
+  .final{opacity:1}
+  .flip .w0{position:static;margin:0;opacity:1}.flip{display:flex;align-items:center}
+  .grain{animation:none}
+  .nights{opacity:1;background:#14100c url(v/nights.jpg) center/cover}.nights video{display:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1){.nights{background-image:url(v/nights-tall.jpg)}}
+
+/* ===== v14 preview: "After the film". Two voices (Instrument Serif display, Hanken text), labels never under 13px ===== */
+.lbl{font:600 13px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase}
+
+/* On tap: still night. A pinned wall you walk sideways through, one can per screen; the room takes each can's colour */
+.taps{background:#15100c;color:#f1e9dc;--soft:#c9bba6;--line:rgba(241,233,220,.14)}
+.ti .lbl{color:#f3b54a}
+.ti{flex:0 0 100vw;height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(24px,4vw,72px);padding:clamp(70px,9vh,110px) calc(var(--gxr) + 2vw) clamp(110px,15vh,150px) calc(var(--gx) + 2vw);box-sizing:border-box}
+.ti .tx{display:grid;gap:clamp(16px,2.4vh,26px);min-width:0}
+.ti h2{font:400 clamp(64px,9.6vw,176px)/.86 var(--display);letter-spacing:-.015em;max-width:9ch}
+.ti .hint{color:rgba(241,233,220,.6)}.ti .hint .hm{display:none}
+.fan{position:relative;height:min(62vh,38vw);min-width:0}
+.fan img{position:absolute;width:min(40vh,23vw);aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.fan img:nth-child(1){left:0;top:20%;transform:rotate(-9deg)}
+.fan img:nth-child(2){left:24%;top:0;transform:rotate(3deg);z-index:2}
+.fan img:nth-child(3){left:46%;top:26%;transform:rotate(11deg);z-index:1}
+.ti p{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--soft);max-width:40ch}
+.tstage{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--tint,#15100c);transition:background-color 1s cubic-bezier(.4,0,.2,1)}
+.tstage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 80% at 72% 50%,rgba(255,240,210,.08),transparent 70%),linear-gradient(180deg,rgba(10,7,5,.35),transparent 18%,transparent 78%,rgba(10,7,5,.5))}
+.ttrack{position:relative;display:flex;height:100%;will-change:transform}
+.tp{flex:0 0 100vw;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,4vw,72px);padding:clamp(70px,9vh,110px) calc(var(--gxr) + 2vw) clamp(110px,15vh,150px) calc(var(--gx) + 2vw);box-sizing:border-box}
+.tp .tx{display:grid;gap:clamp(14px,2vh,24px);min-width:0}
+.tp .num{font:500 clamp(18px,1.5vw,22px)/1 var(--sign);letter-spacing:.06em;color:var(--a)}
+.tp .num span{color:rgba(241,233,220,.45)}
+.tp h3{font:400 clamp(64px,8.6vw,156px)/.88 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.tp h3.long{font-size:clamp(52px,6.2vw,112px)}
+.tp .sty{font:400 clamp(19px,1.6vw,24px)/1.35 var(--body);color:#e9dfcf}
+.tp .st{font-size:13px}
+.tp .can{position:relative;width:min(64vh,40vw);aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);will-change:transform}
+.tp .can img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tp .can.none{display:grid;place-items:center;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tp .can.none b{font:400 clamp(30px,3vw,46px)/1 var(--display);text-align:center;padding:0 12%;color:var(--a)}
+.tp .can.none small{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;color:rgba(241,233,220,.55)}
+.trail{position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:0 var(--gxr) 0 var(--gx);border-top:1px solid rgba(241,233,220,.16)}
+.trail button{all:unset;cursor:pointer;display:grid;gap:6px;padding:16px 12px 22px 0;font:500 14px/1.25 var(--body);color:rgba(241,233,220,.55);position:relative;min-width:0;transition:color .4s}
+.trail button i{font:500 14px/1 var(--sign);font-style:normal;letter-spacing:.06em}
+.trail button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trail button::before{content:"";position:absolute;left:0;right:12px;top:-1px;height:2px;background:var(--acc,#f3b54a);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.trail button.on{color:#f1e9dc}.trail button.on::before{transform:none}
+.trail button:hover{color:#f1e9dc}
+.trail button:focus-visible{outline:2px solid #f3b54a;outline-offset:-2px}
+.tfoot{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-top:28px;padding-bottom:clamp(90px,11vw,150px);color:var(--soft);font-size:16px}
+.tfoot .note{font-size:13px}
+
+/* The story: night fades to plaster while Casita's own photos drift past the headline like prints pulled from a drawer */
+.story2{--night:#efe4d2;background:#efe4d2;padding:0}
+.story2 .dusk{height:46vh;background:linear-gradient(180deg,#15100c 0%,#3a2a1f 30%,#a88f74 66%,#efe4d2 100%)}
+.collage{position:relative;height:330vh;margin-top:-46vh}
+.collage .hold{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;text-align:center;z-index:2;pointer-events:none}
+.collage .hold div{display:grid;gap:22px;justify-items:center;padding:0 var(--gxr) 0 var(--gx)}
+.collage .hold .lbl{color:#a8432a}
+.collage h2{font:400 clamp(56px,7.4vw,132px)/.88 var(--display);letter-spacing:-.015em;max-width:11ch;color:#2a1d14;text-shadow:0 0 40px rgba(239,228,210,.9),0 0 12px rgba(239,228,210,.8)}
+.collage h2 em{color:#a8432a}
+.pr{position:absolute;margin:0;z-index:1;will-change:transform}
+.pr img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:0 24px 50px -22px rgba(42,29,20,.55)}
+.pr figcaption{margin-top:9px;font-size:13px;line-height:1.35;color:#65503f}
+.pr figcaption b{font:500 13px/1 var(--sign);letter-spacing:.06em;color:#a8432a;margin-right:8px}
+
+.mani{padding:clamp(40px,6vw,90px) var(--gxr) clamp(80px,10vw,150px) var(--gx);display:grid;gap:28px;justify-items:start;max-width:1320px;margin:0 auto}
+.mani .lbl{color:#a8432a}
+.mani p{font:400 clamp(32px,4.4vw,70px)/1.1 var(--display);letter-spacing:-.008em;color:#2a1d14}
+.mani p .w{opacity:.16}
+.mani p em{color:#a8432a}
+
+.grow{position:relative;height:190vh}
+.grow .gs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.grow figure{position:absolute;inset:0;margin:0;clip-path:inset(20% 20% 20% 20% round 22px);will-change:clip-path}
+.grow img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.14);will-change:transform}
+.grow .veil{position:absolute;inset:0;opacity:0;background:radial-gradient(70% 80% at 0% 100%,rgba(14,9,5,.78),transparent 70%),linear-gradient(0deg,rgba(14,9,5,.7) 0%,rgba(14,9,5,.25) 40%,transparent 60%)}
+.grow .cap{position:absolute;left:var(--gx);right:var(--gxr);bottom:clamp(36px,7vh,80px);display:grid;gap:16px;color:#f1e9dc;opacity:0}
+.grow .cap h3{font:400 clamp(48px,7vw,124px)/.9 var(--display);letter-spacing:-.012em;max-width:13ch}
+.grow .cap h3 em{color:#f3b54a}
+.grow .cap p{font-size:clamp(16px,1.3vw,19px);color:#e9dfcf;max-width:52ch}
+
+/* phones, and anyone who prefers less motion: the wall becomes a row of cards you swipe */
+.taps.swipe .tstage{height:auto;overflow:visible;background:#15100c}
+.taps.swipe .ttrack{overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--gxr) 8px var(--gx);height:auto;scrollbar-width:none}
+.taps.swipe .ttrack::-webkit-scrollbar{display:none}
+.taps.swipe .tp{flex:0 0 min(84vw,480px);height:auto;grid-template-columns:minmax(0,1fr);gap:22px;padding:22px 22px 28px;border-radius:14px;background:var(--t);scroll-snap-align:center;align-content:start}
+.taps.swipe .tp .can{width:100%;order:-1}
+.taps.swipe .tp h3,.taps.swipe .tp h3.long{font-size:clamp(40px,11vw,60px)}
+.taps.swipe .trail{display:none}
+.taps.swipe .ti{flex:0 0 min(84vw,480px);height:auto;grid-template-columns:minmax(0,1fr);padding:28px 22px;border-radius:14px;background:#1d1610;box-shadow:inset 0 0 0 1px rgba(241,233,220,.1);scroll-snap-align:center;align-content:end}
+.taps.swipe .ti h2{font-size:clamp(52px,15vw,84px)}
+.taps.swipe .ti .hint .hd{display:none}.taps.swipe .ti .hint .hm{display:inline}
+.taps.swipe .fan{display:none}
+.taps.swipe .tstage{padding-top:clamp(64px,16vw,110px)}
+.taps.swipe .tstage::before{display:none}
+@media (max-width:900px){
+  .story2 .dusk{height:30vh}
+  .collage{height:auto;margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;padding:0 var(--gxr) 40px var(--gx)}
+  .collage .hold{position:static;height:auto;grid-column:1/-1;padding:24px 0 20px}
+  .collage .hold div{padding:0}
+  .pr{position:static;width:auto!important}
+  .pr:nth-of-type(even){margin-top:40px}
+  .pr.wide{grid-column:1/-1;margin-top:0}
+  .grow{height:auto}
+  .grow .gs{position:relative;height:auto;overflow:visible;padding:0 var(--gxr) 0 var(--gx)}
+  .grow figure{position:relative;clip-path:none;border-radius:14px;overflow:hidden;aspect-ratio:1200/666}
+  .grow img{transform:none}
+  .grow .cap{position:relative;left:auto;right:auto;bottom:auto;opacity:1;color:#2a1d14;padding:24px 0 80px}
+  .grow .cap h3 em{color:#a8432a}
+  .grow .cap p{color:#65503f}
+  .grow .veil{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .mani p .w{opacity:1}
+  .grow .cap{opacity:1}
+  .grow figure{clip-path:none}.grow img{transform:none}.grow .veil{opacity:1}
+}
+
+/* ===== v14 preview, the rest of the evening ===== */
+button,input,select,textarea{font-family:inherit}
+body{margin:0}
+
+/* This week: tonight as a poster over the room after dark, the week as one quiet row */
+.wk{background:#15100c;color:#f1e9dc;overflow:hidden}
+.wkpic{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.wkset{position:absolute;inset:-8% 0;will-change:transform}
+.wkset figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .7s ease}
+.wkset figure.on{opacity:1}
+.wkset img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.95) brightness(1.02) sepia(.08)}
+.wkset figcaption{position:absolute;right:calc(var(--gxr) + 4px);top:calc(8% + 86px);z-index:2;font-size:12px;letter-spacing:.04em;color:rgba(241,233,220,.62)}
+.wkpic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#15100c 0%,rgba(21,16,12,.1) 22%,rgba(21,16,12,.25) 50%,rgba(21,16,12,.88) 82%,#15100c 100%),linear-gradient(90deg,rgba(14,9,5,.75) 0%,rgba(14,9,5,.35) 45%,transparent 75%)}
+.wkpost{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding-top:96px;padding-bottom:clamp(28px,5vh,56px);box-sizing:border-box}
+.wkdays{display:grid;gap:14px;margin-top:clamp(16px,3vh,40px)}
+.wkpost .lbl{color:#f3b54a}
+.wkpost h2{font:400 clamp(52px,min(9.4vw,12vh),170px)/.86 var(--display);letter-spacing:-.02em;max-width:12ch;min-height:1.72em;display:flex;flex-wrap:wrap;align-content:flex-end;column-gap:.22em}
+.wkpost h2 em{display:inline-block}
+.wkpost p{font:400 clamp(18px,1.6vw,24px)/1.4 var(--body);color:#e9dfcf;max-width:44ch;min-height:2.8em}
+.wkrow{display:grid;gap:22px;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(90px,11vw,150px)}
+.wkdays ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid rgba(241,233,220,.18)}
+.wkdays li{display:grid;gap:8px;align-content:start;padding:18px 16px 20px 0;border-right:1px solid rgba(241,233,220,.1);margin-right:16px;min-width:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.wkdays li span:nth-child(2){transition:color .25s}
+.wkdays li:hover span:nth-child(2){color:#f3b54a}
+.wkdays li:focus-visible{outline:2px solid #f3b54a;outline-offset:4px}
+.wkdays li.sel::before{content:"";position:absolute;left:0;right:16px;top:-1px;height:3px;background:#f3b54a}
+.wkdays li.sel span:nth-child(2){color:#f3b54a}
+.wkdays li.today .d::after{content:" · today";letter-spacing:.04em}
+.wkhint{color:rgba(241,233,220,.55)}
+.wkdays li:last-child{border-right:0;margin-right:0}
+.wkdays li .d{font:500 15px/1 var(--sign);letter-spacing:.08em;text-transform:uppercase;color:rgba(241,233,220,.5)}
+.wkdays li span:nth-child(2){font:400 clamp(20px,1.7vw,26px)/1.15 var(--display);color:#f1e9dc}
+.wkdays li .tm{font-size:14px;color:rgba(241,233,220,.6)}
+.wkdays li.today .d{color:#f3b54a}
+.wkdays li.off:not(.sel) span:nth-child(2){color:rgba(241,233,220,.38)}
+.wkx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;color:rgba(241,233,220,.82);font-size:16px}
+.wkx b{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f3b54a;margin-right:12px}
+.wk .note{font-size:13px;color:rgba(241,233,220,.45)}
+
+/* Reviews: proof first, then one voice at full size */
+.rv2{background:#efe4d2;padding:0}
+.rvin{display:grid;gap:clamp(48px,6vw,90px);padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(100px,12vw,170px);max-width:1440px;margin:0 auto}
+.rvin>.lbl{color:#a8432a}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(42,29,20,.18)}
+.nums div{display:grid;gap:10px;padding:22px 20px 0 0;min-width:0}
+.nums b{font:400 clamp(72px,10vw,176px)/.85 var(--display);letter-spacing:-.02em;color:#2a1d14}
+.nums span{font-size:16px;color:#65503f}
+.lead{margin:0;display:grid;gap:22px}
+.lead blockquote{margin:0;font:400 clamp(40px,5.8vw,100px)/1.02 var(--display);letter-spacing:-.012em;color:#2a1d14;max-width:20ch;text-wrap:balance}
+.lead blockquote .w{opacity:.16}
+.lead figcaption,.more figcaption{font:600 13px/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#a8432a}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.more figure{margin:0;display:grid;gap:14px;align-content:start;padding-top:20px;border-top:1px solid rgba(42,29,20,.18)}
+.more blockquote{margin:0;font:400 clamp(21px,1.75vw,27px)/1.3 var(--display);color:#2a1d14}
+
+/* Events: the full room holds still while the details rise over it */
+.ev{background:#15100c;color:#f1e9dc;--night:#15100c;--night2:#1d1610;--ink:#f1e9dc;--ink-rgb:241,233,220;--soft:#c9bba6;--lamp:#f3b54a;--on-lamp:#1a120a;--line:rgba(241,233,220,.14);color-scheme:dark}
+.evpic{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.evpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.8) sepia(.1);will-change:transform}
+.evveil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,9,5,.85) 0%,rgba(14,9,5,.3) 45%,rgba(14,9,5,.15) 70%,rgba(14,9,5,.45) 100%)}
+.evhead{position:absolute;left:0;right:0;bottom:clamp(44px,9vh,100px);display:grid;gap:22px}
+.evhead .lbl{color:#f3b54a}
+.evhead h2{font:400 clamp(64px,9.6vw,176px)/.86 var(--display);letter-spacing:-.02em;max-width:11ch}
+.evpanel{position:relative;z-index:2;background:#15100c;border-radius:28px 28px 0 0;box-shadow:0 -40px 80px rgba(0,0,0,.5);display:grid;gap:clamp(48px,6vw,80px);padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.evterms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid rgba(241,233,220,.16)}
+.evterms div{display:grid;gap:10px;padding:0 16px 26px 0;min-width:0}
+.evterms b{font:400 clamp(52px,6.6vw,116px)/.88 var(--display);letter-spacing:-.015em;color:#f3b54a}
+.evterms span{font-size:16px;color:#c9bba6}
+.evbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,90px);align-items:start}
+.evcopy{display:grid;gap:18px}
+.evcopy p{font:400 clamp(24px,2.3vw,34px)/1.25 var(--display);color:#f1e9dc;max-width:26ch}
+.evcopy .who{font:400 17px/1.55 var(--body);color:#c9bba6;max-width:40ch}
+.ev .steps{background:#1d1610}
+.ev .steps .prog,.ev .step label{font-size:13px}
+
+/* Visit: the live sign is the headline, the whirligigs carry the address */
+.vs{background:#efe4d2;padding:0}
+.vshead{display:grid;gap:22px;padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(40px,5vw,72px)}
+.vshead .lbl{color:#a8432a}
+.sign3{font:400 clamp(64px,10.4vw,190px)/.86 var(--display);letter-spacing:-.02em;color:#2a1d14}
+.sign3 .state.shut{color:#2a1d14}
+.sign3 em{color:#a8432a}
+.vspic{position:relative;margin:0;height:min(92vh,900px);min-height:560px;overflow:hidden}
+.vspic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) sepia(.06);will-change:transform}
+.vscard{position:absolute;left:var(--gx);bottom:clamp(20px,4vw,48px);width:min(440px,calc(100% - 40px));box-sizing:border-box;display:grid;gap:12px;padding:26px;border-radius:14px;background:rgba(21,16,12,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f1e9dc}
+.vscard b{font:400 32px/1.05 var(--display)}
+.vscard>span{font-size:15px;color:#c9bba6}
+.vscard ul{list-style:none;margin:6px 0 4px;padding:0;display:grid}
+.vscard li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(241,233,220,.14);font-size:15px}
+.vscard li.today{color:#f3b54a}
+.vscard .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.vscard .btn{padding:12px 16px;font-size:14px}
+.vscard .note{font-size:13px;color:rgba(241,233,220,.5)}
+.vsphone{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px 40px;padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid rgba(42,29,20,.18)}
+.vsphone .num{font:400 clamp(56px,10.6vw,196px)/.9 var(--display);letter-spacing:-.02em;color:#2a1d14;white-space:nowrap}
+.vsphone .side{font-size:16px;color:#65503f;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.vsphone .chip{font:600 14px/1 var(--body);padding:11px 16px;border-radius:999px;border:1px solid rgba(42,29,20,.35);background:transparent;color:#2a1d14;cursor:pointer}
+.vsknow{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(56px,7vw,96px)}
+.vsknow h3{font:400 clamp(44px,5vw,84px)/.9 var(--display);color:#2a1d14}
+.vsknow h3 em{color:#a8432a}
+.vsknow dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 32px}
+.vsknow dt{font:600 13px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#a8432a;margin-bottom:8px}
+.vsknow dd{margin:0;font-size:16px;line-height:1.5;color:#3d2c20}
+
+/* Close: brick, then the name across the full width */
+.ft{position:relative;z-index:2;background:#5a261b;color:#e9cfc4;padding:clamp(64px,8vw,110px) var(--gxr) 28px var(--gx);overflow:hidden}
+.ftcols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px;font-size:16px;line-height:1.7}
+.ftcols b{display:block;font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f1e9dc;margin-bottom:14px}
+.ftcols a{display:block;text-decoration:none}.ftcols a:hover{color:#f1e9dc}
+.ftbig{font:400 clamp(40px,4.6vw,72px)/.95 var(--display);color:#f1e9dc;max-width:9ch}
+.ftbig em{color:#f3b54a}
+.ftword{margin-top:clamp(56px,8vw,120px)}
+.ftword img{display:block;width:100%;height:auto;will-change:transform}
+.ft .fine{margin-top:28px;padding-top:18px;border-top:1px solid rgba(241,233,220,.16);font-size:13px;color:rgba(241,233,220,.5);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (max-width:900px){
+  .wkpost h2{font-size:clamp(60px,17vw,110px)}
+  .wkpic{height:92svh;min-height:600px}
+  .wkpost{margin-top:-92svh;min-height:92svh;justify-content:flex-end;padding-bottom:34px;gap:16px}
+  .wkpost h2{min-height:1.76em}
+  .wkpost p{min-height:4.2em}
+  .wkdays ol{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;border-top:0}
+  .wkdays li{grid-template-columns:none;justify-items:center;gap:4px;padding:10px 0 9px;margin:0;border:1px solid rgba(241,233,220,.16);border-radius:10px;background:rgba(21,16,12,.45)}
+  .wkdays li span:nth-child(2){display:none}
+  .wkdays li .tm{font-size:11px}
+  .wkdays li .d{font-size:14px}
+  .wkdays li.today .d::after{content:"";display:block;width:5px;height:5px;margin:4px auto 0;border-radius:50%;background:#f3b54a}
+  .wkdays li.sel{border-color:#f3b54a;background:rgba(243,181,74,.16)}
+  .wkdays li.sel .d{color:#f3b54a}
+  .wkdays li.sel::before{display:none}
+  .wkset figcaption{top:calc(8% + 72px);right:auto;left:var(--gx)}
+  .nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .nums div:last-child{grid-column:1/-1}
+  .more{grid-template-columns:minmax(0,1fr)}
+  .evpic{position:relative;height:78vh;min-height:480px}
+  .evterms{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 0}
+  .evbody{grid-template-columns:minmax(0,1fr)}
+  .vspic{height:auto;min-height:0;overflow:visible}
+  .vspic img{position:relative;height:62vh}
+  .vscard{position:relative;left:auto;bottom:auto;width:auto;margin:-60px var(--gxr) 0 var(--gx)}
+  .vsphone .num{font-size:15.5vw}
+  .vsknow{grid-template-columns:minmax(0,1fr)}
+  .ftcols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ftcols>div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  .lead blockquote .w{opacity:1}
+}
+@media (max-width:900px){.hero .intro{bottom:calc(124px + env(safe-area-inset-bottom,0px))}.hero .credit{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+</style>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="Casita Brewing Company, back to top"><svg viewBox="0 0 330 353" aria-hidden="true"><path fill="#f1e9dc" fill-rule="evenodd" d="M165 0 L330 136 V353 H0 V136 Z M123.5 226 L132 343 H200 L208.5 226 Z"/><path fill="#15100c" fill-rule="evenodd" d="M117 203 H215 L205 350 H127 Z M123.5 226 L132 343 H200 L208.5 226 Z"/><path fill="#eeb526" d="M123.5 226 H208.5 L200 343 H132 Z"/></svg><img src="img/casita-word.png" alt="" width="1360" height="403"></a>
+  <nav aria-label="Main"><a href="#on-tap">On tap</a><a href="#week">This week</a><a href="#story">Our story</a><a href="#events">Private events</a><a href="#visit">Visit</a></nav>
+  <span class="reach"><a href="https://www.google.com/maps/search/?api=1&amp;query=Casita+Brewing+Company+217+South+St+S+Wilson+NC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Directions</a><a href="tel:+12522372337"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>252-237-2337</a></span>
+  <a class="btn" href="#events">Book the room</a>
+</header>
+
+<div class="dock" aria-label="Get here"><a href="https://www.google.com/maps/search/?api=1&amp;query=Casita+Brewing+Company+217+South+St+S+Wilson+NC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Directions</a><a href="tel:+12522372337"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg>Call</a></div>
+
+<main>
+<section class="hero" id="hero" aria-label="Grain to glass: from the brewhouse to the bar">
+  <div class="stage" id="stage">
+    <div class="loadbar" id="loadbar"></div>
+    <div class="lens" id="lens"><div class="film" id="film">
+    <div class="box" id="box">
+      <canvas id="base" class="grade" aria-hidden="true"></canvas>
+      <div class="weave" id="weave" aria-hidden="true"><span class="l1">Brewed</span><span class="l2"><em>here.</em></span></div>
+      <canvas id="fore" class="grade" aria-hidden="true"></canvas>
+    </div>
+    </div></div>
+    <div class="shade" id="shade"></div>
+    <div class="nights" id="nights" aria-hidden="true"><video muted loop playsinline preload="none"></video><div class="nx"></div></div>
+    <div class="lockup" id="lockup" aria-hidden="true"><div class="pair">
+      <div class="markbox" id="markbox"><svg class="mark" id="mark" viewBox="0 0 330 353" preserveAspectRatio="none">
+        <path class="hfill" id="hfill" fill-rule="evenodd" d="M165 0 L330 136 V353 H0 V136 Z M123.5 226 L132 343 H200 L208.5 226 Z"/>
+        <path class="rim" id="rim" fill-rule="evenodd" d="M117 203 H215 L205 350 H127 Z M123.5 226 L132 343 H200 L208.5 226 Z"/><path class="beer" id="beer" d="M123.5 226 H208.5 L200 343 H132 Z"/>
+        <path class="hline" id="hline" d="M165 0 L330 136 V353 H0 V136 Z" pathLength="1"/>
+      </svg></div>
+      <div class="flip" id="flip"><img class="w w0" src="img/casita-word.png" alt=""><span class="w w1">Hitch up.</span><span class="w w2"><em>Stay a while.</em></span></div>
+    </div></div>
+
+    <div class="intro" id="intro">
+      <span class="kick">217 South St S · Downtown Wilson</span>
+      <p>Beer brewed in an early-1900s brick livery, a few feet from the bar.</p>
+      <span class="cue"><i></i>Scroll</span>
+    </div>
+    <div class="cap" id="cap1"><div class="kick">Brew day</div><h2>Grain in.<br><em>Grain out.</em></h2></div>
+    <div class="cap" id="cap2"><div class="kick">The cellar</div><h2>Fermented in steel,<br><em>feet from the bar.</em></h2></div>
+    <div class="pour" id="pour"><div class="kick">Straight from the tank</div><h2>Poured<br><em>here.</em></h2></div>
+    <div class="final" id="final">
+      <div class="copy">
+        <h1 class="sr">Hitch up. Stay a while. Casita Brewing Company.</h1>
+        <p>Brewed under this roof, poured at this bar, and a full room most nights. Pull up a stool or book the whole taproom.</p>
+        <div class="btns"><a class="btn" href="#on-tap">What's on tonight</a><a class="btn ghost" href="#events">Book the taproom</a></div>
+      </div>
+      <div class="tonight"><b>Music bingo, 7pm</b>Thursday · Sabor Cubano truck from 5</div>
+    </div>
+
+    <nav class="rail" aria-label="Chapters"><ol id="rail"><li>Tank row</li><li>Brew day</li><li>The cellar</li><li>The pour</li><li>The bar</li><li>Casita</li></ol></nav>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="credit">Demo footage: free stock from Mixkit and Pexels, not Casita's brewhouse. Logo: Casita.</div>
+  </div>
+</section>
+
+<section class="ch taps" id="on-tap" aria-labelledby="tap-h">
+  <div class="tstage" id="tstage">
+    <div class="ttrack" id="ttrack">
+      <div class="ti" style="--t:#15100c;--a:#f3b54a">
+        <div class="tx"><span class="lbl">On tap · eight lines, brewed a few feet from the bar</span><h2 id="tap-h">What's pouring <em>tonight.</em></h2><p>Eight taps, one at a time. The room takes the colour of whatever's pouring in front of you.</p><span class="hint lbl"><span class="hd">Keep scrolling</span><span class="hm">Swipe</span> to walk the wall →</span></div>
+        <div class="fan" aria-hidden="true"><img src="img/l/double-bogey-dortmunder.jpg" alt=""><img src="img/l/baehive-baklava-milkshake-ipa.jpg" alt=""><img src="img/l/shake-it-up-nitro-stout.jpg" alt=""></div>
+      </div>
+      <article class="tp" style="--t:#5a4108;--a:#f3c13a"><div class="tx"><span class="num">01 <span>/ 08</span></span><h3>Baehive</h3><p class="sty">Baklava milkshake IPA</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/baehive-baklava-milkshake-ipa.jpg" alt="Baehive can on its honeycomb label art"></div></article>
+      <article class="tp" style="--t:#24494c;--a:#bfe3e3"><div class="tx"><span class="num">02 <span>/ 08</span></span><h3 class="long">A Small Joy That Never Gose Away</h3><p class="sty">Gose</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/a-small-joy-that-never-gose-away.jpg" alt="A Small Joy That Never Gose Away can" loading="lazy"></div></article>
+      <article class="tp" style="--t:#4a2320;--a:#ec7a6c"><div class="tx"><span class="num">03 <span>/ 08</span></span><h3>Singularity: Enigma</h3><p class="sty">Single-hop IPA</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/singularity-single-hop-ipa.jpg" alt="Singularity can" loading="lazy"></div></article>
+      <article class="tp" style="--t:#4f2442;--a:#f0a6cf"><div class="tx"><span class="num">04 <span>/ 08</span></span><h3>Shake It Up</h3><p class="sty">Nitro stout</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/shake-it-up-nitro-stout.jpg" alt="Shake It Up can" loading="lazy"></div></article>
+      <article class="tp" style="--t:#123d5a;--a:#7cc8ee"><div class="tx"><span class="num">05 <span>/ 08</span></span><h3>Double Bogey</h3><p class="sty">Dortmunder lager</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/double-bogey-dortmunder.jpg" alt="Double Bogey can on its disc-golf label art" loading="lazy"></div></article>
+      <article class="tp" style="--t:#3d3626;--a:#efe3c2"><div class="tx"><span class="num">06 <span>/ 08</span></span><h3 class="long">The Lightest Thing We've Got</h3><p class="sty">Japanese rice lager · 3.8%</p><span class="st"><i></i>On tap</span></div><div class="can none"><b>The Lightest Thing We've Got</b><small>Label art to come</small></div></article>
+      <article class="tp" style="--t:#10393a;--a:#63d0b8"><div class="tx"><span class="num">07 <span>/ 08</span></span><h3>Change Is Inevitable</h3><p class="sty">Kölsch</p><span class="st cond"><i></i>Conditioning</span></div><div class="can"><img src="img/l/change-is-inevitable-kolsch.jpg" alt="Change Is Inevitable can" loading="lazy"></div></article>
+      <article class="tp" style="--t:#24130e;--a:#e39a6a"><div class="tx"><span class="num">08 <span>/ 08</span></span><h3>Querido y Perdido</h3><p class="sty">Imperial stout · 11%</p><span class="st ferm"><i></i>Fermenting</span></div><div class="can none"><b>Querido y Perdido</b><small>Label art to come</small></div></article>
+    </div>
+    <div class="trail" id="trail" aria-label="Jump to a tap"></div>
+  </div>
+  <div class="tfoot pad"><span>Not on beer tonight? Cider, seltzer, slushies, NA ginger beer, hop water and gluten-free options.</span><span class="note">Tap statuses are samples. The live wall would come from the taproom's tap software.</span></div>
+</section>
+
+<section class="ch wk" id="week" aria-labelledby="tonight-h">
+  <div class="wkpic" aria-hidden="true"><div class="wkset" id="wkimg"><figure data-day="1"><img src="img/wk/mon.jpg" alt="" loading="lazy"><figcaption>Photo · South Street after dark</figcaption></figure><figure data-day="2"><img src="img/wk/tue.jpg" alt="" loading="lazy"><figcaption>Photo · The taproom tables</figcaption></figure><figure data-day="3"><img src="img/wk/wed.jpg" alt="" loading="lazy"><figcaption>Photo · A mahjong game at Casita</figcaption></figure><figure data-day="4"><img src="img/wk/thu.jpg" alt="" loading="lazy"><figcaption>Photo · Cans on the shelf, ready to go</figcaption></figure><figure data-day="5"><img src="img/wk/fri.jpg" alt="" loading="lazy"><figcaption>Photo · A band in the taproom</figcaption></figure><figure data-day="6"><img src="img/wk/sat.jpg" alt="" loading="lazy"><figcaption>Photo · A band on the lawn after dark</figcaption></figure><figure data-day="0"><img src="img/wk/sun.jpg" alt="" loading="lazy"><figcaption>Photo · An afternoon pint outside</figcaption></figure></div></div>
+  <div class="wkpost pad" aria-live="polite">
+    <span class="lbl"><span id="tLab">Tonight</span> · <span id="weekday">This week</span></span>
+    <h2 id="tonight-h"><span id="tWhat">Trivia night</span> <em id="tWhen">7pm</em></h2>
+    <p id="tSub">Every Tuesday, hosted by Ethan Barry.</p>
+    <div class="wkdays">
+    <span class="wkhint lbl">Tap a day to see what's on</span>
+    <ol id="ledger">
+      <li data-day="1" data-sub="Closed on Mondays. Back Tuesday at 3." tabindex="0" role="button" aria-pressed="false"><span class="d">Mon</span><span>Closed</span><span class="tm"></span></li>
+      <li data-day="2" data-sub="Every Tuesday, hosted by Ethan Barry. Family friendly, prizes for the winners, $3 off 4-packs." tabindex="0" role="button" aria-pressed="false"><span class="d">Tue</span><span>Trivia night</span><span class="tm">7pm</span></li>
+      <li data-day="3" data-sub="Tiles out from 3 to 10, free to play. $5 glasses of wine." tabindex="0" role="button" aria-pressed="false"><span class="d">Wed</span><span>Mahjong free play</span><span class="tm">3pm</span></li>
+      <li data-day="4" data-sub="Stock the fridge: $3 off 4-packs to take home." tabindex="0" role="button" aria-pressed="false"><span class="d">Thu</span><span>$3 off 4-packs</span><span class="tm">3pm</span></li>
+      <li data-day="5" data-sub="A band most Friday nights, plus $10 beer flights." tabindex="0" role="button" aria-pressed="false"><span class="d">Fri</span><span>Live music</span><span class="tm">7pm</span></li>
+      <li data-day="6" data-sub="Open at noon. A band in the evening, often a food truck out front." tabindex="0" role="button" aria-pressed="false"><span class="d">Sat</span><span>Live music</span><span class="tm">7pm</span></li>
+      <li data-day="0" data-sub="Run or walk, any pace. Live music 3 to 5, open 1 to 7." tabindex="0" role="button" aria-pressed="false"><span class="d">Sun</span><span>Run club</span><span class="tm">1pm</span></li>
+    </ol>
+    </div>
+  </div>
+  <div class="wkrow pad">
+    <div class="wkx"><span><b>Coming up</b>The 5th-annual Wizarding Weekend, Oktoberfest and paint classes</span><span><b>Any day</b>100+ board games, $1 an hour, free on Wednesdays</span></div>
+    <span class="note">The regular week from Casita's own "This Week" posters, November 2026. Bands, trucks and specials change week to week.</span>
+  </div>
+</section>
+
+<section class="ch day story2" id="story" aria-labelledby="walk-h">
+  <div class="dusk" aria-hidden="true"></div>
+  <div class="collage" id="collage">
+    <div class="hold"><div><span class="lbl">Our story · 217 South St S</span><h2 id="walk-h">An old brick livery. <em>A family brewery.</em></h2></div></div>
+    <figure class="pr wide" data-s=".22" style="left:2%;top:3%;width:26vw"><img class="ph" src="img/facade.jpg" alt="Casita Brewing Company's brick front on South Street, with yellow umbrellas on the patio" loading="lazy"><figcaption><b>01</b>The front on South Street</figcaption></figure>
+    <figure class="pr wide" data-s=".5" style="left:68%;top:2%;width:30vw"><img class="ph" src="img/live-music.jpg" alt="A full taproom watching a band play in front of the barrel wall" loading="lazy"><figcaption><b>02</b>Live music under the barrels</figcaption></figure>
+    <figure class="pr" data-s="-.1" style="left:5%;top:24%;width:17vw"><img class="ph" src="img/all-smiles.jpg" alt="Two friends hugging and smiling at the bar" loading="lazy"><figcaption><b>03</b>All smiles at the bar</figcaption></figure>
+    <figure class="pr" data-s=".35" style="left:78%;top:20%;width:18vw"><img class="ph" src="img/at-the-bar.jpg" alt="A guest ordering at the bar under the chalkboard tap list" loading="lazy"><figcaption><b>04</b>Ordering under the board</figcaption></figure>
+    <figure class="pr wide" data-s=".15" style="left:70%;top:40%;width:26vw"><img class="ph" src="img/full-house.jpg" alt="The taproom packed with people at tables after dark" loading="lazy"><figcaption><b>05</b>A full house after dark</figcaption></figure>
+    <figure class="pr" data-s=".45" style="left:3%;top:44%;width:16vw"><img class="ph" src="img/bar-stool.jpg" alt="A smiling guest on a stool at the bar under the chalkboard" loading="lazy"><figcaption><b>06</b>A seat at the bar</figcaption></figure>
+    <figure class="pr" data-s=".25" style="left:77%;top:60%;width:19vw"><img class="ph" src="img/dogs-pints.jpg" alt="Hot dogs, chips and two pints on a wooden table" loading="lazy"><figcaption><b>07</b>Hot dogs and two pints</figcaption></figure>
+    <figure class="pr wide" data-s="-.05" style="left:4%;top:62%;width:26vw"><img class="ph" src="img/friends-table.jpg" alt="A group of friends around a table with pints, smiling at the camera" loading="lazy"><figcaption><b>08</b>A round for the table</figcaption></figure>
+    <figure class="pr" data-s=".4" style="left:8%;top:84%;width:18vw"><img class="ph" src="img/brew-day.jpg" alt="Two brewers working beside the mash tun with bins of spent grain" loading="lazy"><figcaption><b>09</b>Brew day at the mash tun</figcaption></figure>
+    <figure class="pr" data-s=".3" style="left:70%;top:80%;width:24vw"><img class="ph" src="img/bar-crew.jpg" alt="The bar crew at work behind the long wooden bar" loading="lazy"><figcaption><b>10</b>Behind the bar</figcaption></figure>
+  </div>
+  <div class="mani">
+    <span class="lbl">The family</span>
+    <p id="mani">The building went up in the early 1900s, across from what's now the Vollis Simpson Whirligig Park. Steve came to brewing from wastewater engineering. His son Eric brews with a fermentation science degree from App State. Rebecca runs the room, the calendar and every private event. <em>Since December 2024, it's been the Barry family's.</em></p>
+  </div>
+  <div class="grow" id="grow">
+    <div class="gs">
+      <figure><img src="img/family.jpg" alt="The Barry family outdoors at sunset" loading="lazy"><div class="veil"></div></figure>
+      <div class="cap" id="gcap"><h3>Welcome to the family. <em>We saved you a seat.</em></h3><p>Pull up a stool at the bar and ask what's fermenting next.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch day rv2" id="reviews" aria-labelledby="over-h">
+  <div class="pad rvin">
+    <span class="lbl" id="over-h">Overheard at the bar</span>
+    <div class="nums">
+      <div><b>4.8</b><span>stars on Google</span></div>
+      <div><b>158</b><span>Google reviews</span></div>
+      <div><b>100+</b><span>board games on the shelf</span></div>
+    </div>
+    <figure class="lead"><blockquote id="leadq">“My favorite brewery in NC and I have been to more breweries than I'd like to admit.”</blockquote><figcaption>Wyto · Google, Jun 2024</figcaption></figure>
+    <div class="more">
+      <figure><blockquote>“My husband, mom, and I come here every Friday night for a drink or two, some great music, and a view of the whirligigs.”</blockquote><figcaption>Cortlyn B. · Google, Sep 2025</figcaption></figure>
+      <figure><blockquote>“This is the Cheers for anxiety-ridden individuals like me and the confident locals who attend more regularly.”</blockquote><figcaption>Asa · Google, Jul 2023</figcaption></figure>
+      <figure><blockquote>“Bonus points for being a family owned place and for helping to support other local businesses.”</blockquote><figcaption>Tyler G. · Google, May 2025</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ch ev" id="events" aria-labelledby="hire-h">
+  <div class="evpic">
+    <img id="evimg" src="img/room.jpg" alt="The taproom full for an evening event under the barrel wall" loading="lazy">
+    <div class="evveil"></div>
+    <div class="evhead pad"><span class="lbl">Private events · up to 139 guests</span><h2 id="hire-h">Book a room, or <em>the whole place.</em></h2></div>
+  </div>
+  <div class="evpanel pad">
+    <div class="evterms">
+      <div><b>139</b><span>guests, the whole place</span></div>
+      <div><b>$100</b><span>an hour, per space</span></div>
+      <div><b>$1,500</b><span>for the full day</span></div>
+      <div><b>$300</b><span>bar minimum</span></div>
+    </div>
+    <div class="evbody">
+      <div class="evcopy">
+        <p>Birthdays, rehearsal dinners, team nights and morning meetings before we open. Our beer, your guest list. The beverage trailer can come to you, too.</p>
+        <p class="who">Rebecca runs every private event. Three quick questions and she'll take it from there.</p>
+      </div>
+      <form class="steps" id="steps" novalidate>
+        <div class="prog"><span>Tell Rebecca about it</span><span id="stepNo">1 of 3</span></div>
+        <div class="bar"><i id="stepBar"></i></div>
+        <div class="step on" data-s="1">
+          <h3>What's the occasion?</h3>
+          <div class="opts" id="occ"><button type="button" aria-pressed="false">Birthday</button><button type="button" aria-pressed="false">Rehearsal dinner</button><button type="button" aria-pressed="false">Team night</button><button type="button" aria-pressed="false">Morning meeting</button><button type="button" aria-pressed="false">Something else</button></div>
+          <div class="nav2"><button class="btn" type="button" data-next>Next</button><span class="msg"></span></div>
+        </div>
+        <div class="step" data-s="2">
+          <h3>How many, and when?</h3>
+          <div class="two"><label>Guests<input name="guests" type="number" min="1" max="139" inputmode="numeric" placeholder="About how many?"></label><label>Date<input name="date" type="date"></label></div>
+          <div class="nav2"><button class="btn" type="button" data-next>Next</button><button class="linkish" type="button" data-back>Back</button><span class="msg"></span></div>
+        </div>
+        <div class="step" data-s="3">
+          <h3>Who should Rebecca reach?</h3>
+          <div class="two"><label>Your name<input name="name" autocomplete="name"></label><label>Email or phone<input name="contact"></label></div>
+          <div class="nav2"><button class="btn" type="submit">Send the inquiry</button><button class="linkish" type="button" data-back>Back</button><span class="msg"></span></div>
+        </div>
+        <div class="step" data-s="4"><p class="done" id="doneText">Thanks. On the live site this goes straight to Rebecca.</p><span class="note">Demo: nothing was sent.</span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="ch day vs" id="visit" aria-labelledby="find-h">
+  <div class="pad vshead">
+    <span class="lbl" id="find-h">Find us · across from the whirligigs</span>
+    <h2 class="sign3"><span class="state" id="state">Open</span> <em class="till" id="till">till 10pm tonight</em></h2>
+  </div>
+  <figure class="vspic">
+    <img id="whirlimg" src="img/whirl.jpg" alt="Vollis Simpson's whirligigs above the park, with Casita's brick building behind" loading="lazy">
+    <figcaption class="vscard">
+      <b>217 South St S, Wilson, NC</b>
+      <span>Historic downtown, across from the Vollis Simpson Whirligig Park and a short walk from the Warbirds stadium.</span>
+      <ul id="hrs">
+        <li data-day="2"><span>Tue–Fri</span><span>3–10pm</span></li>
+        <li data-day="6"><span>Saturday</span><span>Noon–10pm</span></li>
+        <li data-day="0"><span>Sunday</span><span>1–7pm</span></li>
+        <li data-day="1"><span>Monday</span><span>Closed</span></li>
+      </ul>
+      <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Casita+Brewing+Company+217+South+St+S+Wilson+NC" target="_blank" rel="noopener">Get directions</a><a class="btn ghost" href="tel:+12522372337">Call the taproom</a></div>
+      <span class="note">Hours from Casita's November 2026 posters.</span>
+    </figcaption>
+  </figure>
+  <div class="pad vsphone">
+    <span class="num" id="num">252-237-BEER</span>
+    <span class="side">Yes, that's our real number: 252-237-2337. <button class="chip" type="button" id="copy">Copy number</button></span>
+  </div>
+  <div class="pad vsknow">
+    <h3>Before <em>you go.</em></h3>
+    <dl>
+      <div><dt>Food</dt><dd>No kitchen. Most nights there's a food truck out front, and you can bring your own.</dd></div>
+      <div><dt>Dogs</dt><dd>Welcome. Mars, the taproom dog, will probably say hello.</dd></div>
+      <div><dt>Kids</dt><dd>Welcome in the beer garden with their grown-ups.</dd></div>
+      <div><dt>Social district</dt><dd>Ask for a social district cup and take it over to the whirligigs.</dd></div>
+      <div><dt>Parking</dt><dd>Street parking on South Street and nearby downtown lots.</dd></div>
+      <div><dt>Cans to go</dt><dd>4-packs from the cooler and a shirt on the way out.</dd></div>
+      <div><dt>Mug Club &amp; Can Club 2027</dt><dd>Your own mug behind the bar, new releases set aside. Ask at the bar.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="ftcols">
+    <div class="ftbig">Little home. <em>Big flavor.</em></div>
+    <div><b>Visit</b>217 South St S<br>Wilson, NC<br>252-237-BEER</div>
+    <div><b>Hours</b>Tue–Fri 3–10pm<br>Sat noon–10pm<br>Sun 1–7pm<br>Mon closed</div>
+    <div><b>Explore</b><a href="#on-tap">On tap</a><a href="#week">This week</a><a href="#story">Our story</a><a href="#events">Private events</a><a href="#visit">Visit</a></div>
+  </div>
+  <div class="ftword" aria-hidden="true"><img id="ftword" src="img/casita-word.png" alt=""></div>
+  <div class="fine"><span>Casita Brewing Company · Wilson, NC</span><span>Homepage demo. Hero footage is free stock from Mixkit and Pexels; every other photo and label is Casita's own.</span></div>
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  var N = 208, AR = 16/9, SRC_W = 1440, SRC_H = 810;
+  // Film segments (frame ranges), in the order they were cut
+  var SEG = {row:[0,41], mash:[42,65], grain:[66,95], steel:[96,113], pour:[114,177], bar:[178,207]};
+  // Foreground objects in the tank-row shot, in 0–1 frame coordinates: the concrete-clad tank on the left and the steel tanks on the right
+  var MASKS = [
+    [[0,0],[.35,0],[.352,.08],[.388,.09],[.389,.65],[.34,.75],[.24,.93],[0,.93]],
+    [[.722,0],[1,0],[1,1],[.6875,1],[.686,.407],[.689,.148],[.698,.086],[.719,.049]]
+  ];
+
+  var stage = document.getElementById('stage'), box = document.getElementById('box');
+  var base = document.getElementById('base'), fore = document.getElementById('fore');
+  var bctx = base.getContext('2d'), fctx = fore.getContext('2d');
+  var weave = document.getElementById('weave');
+  var frames = new Array(N), loaded = 0, state = {f:0}, current = -1;
+  var bw = 0, bh = 0;
+
+  function src(i){ return 'f/' + String(i).padStart(3,'0') + '.jpg'; }
+  // Coarse to fine: every 8th frame first so scrubbing works at once, then fill the gaps
+  var order = [], seen = {};
+  [8,4,2,1].forEach(function(step){ for (var i=0;i<N;i+=step){ if(!seen[i]){seen[i]=1;order.push(i);} } });
+  var bar = document.getElementById('loadbar'), inflight = 0, q = 0;
+  function pump(){
+    while (inflight < 6 && q < order.length){
+      (function(i){
+        var img = new Image(); inflight++;
+        img.onload = function(){ frames[i] = img; loaded++; inflight--; bar.style.width = (loaded/N*100)+'%'; if (loaded===N) bar.style.opacity = 0; if (Math.abs(i-state.f) < 9 || current<0) render(true); pump(); };
+        img.onerror = function(){ inflight--; pump(); };
+        img.src = src(i);
+      })(order[q++]);
+    }
+  }
+  pump();
+
+  function nearest(i){
+    if (frames[i]) return i;
+    for (var d=1; d<N; d++){ if (frames[i-d]) return i-d; if (frames[i+d]) return i+d; }
+    return -1;
+  }
+
+  function layout(){
+    var vw = stage.clientWidth, vh = stage.clientHeight;
+    if (vw/vh > AR){ bw = vw; bh = vw/AR; } else { bh = vh; bw = vh*AR; }
+    var narrow = vw/bw < .5, s = 0;
+    box.style.width = bw+'px'; box.style.height = bh+'px';
+    if (narrow){ s = Math.max(0, .686 - .82*(vw/bw)); box.style.left = (-s*bw)+'px'; } // phones: frame the gap so the right-hand tank edge sits near the screen's right side
+    else { box.style.left = ((vw-bw)*.5)+'px'; }
+    box.style.top = ((vh-bh)*.25)+'px';
+    box.style.transformOrigin = narrow ? ((s*bw+vw*.5)/bw*100)+'% 38%' : '50% 38%';
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    [base, fore].forEach(function(c){ c.width = Math.round(bw*dpr); c.height = Math.round(bh*dpr); });
+    // Size "Brewed here." to sit in the gap between the two foreground tanks
+    weave.style.fontSize = '100px';
+    var w = weave.offsetWidth;
+    if (narrow){ weave.style.fontSize = (100*(vw*.74)/w)+'px'; weave.style.left = (s*bw + vw*.06)+'px'; weave.style.top = (bh*.13)+'px'; }
+    else { weave.style.fontSize = (100*(bw*.285)/w)+'px'; weave.style.left = (bw*.398)+'px'; weave.style.top = (bh*.085)+'px'; }
+    current = -1; render(true);
+    ending();
+  }
+
+  // ---- The ending's geometry: where the house sits, and how far the film must shrink for the real glass to land in the logo's pint
+  var lens = document.getElementById('lens'), film = document.getElementById('film');
+  var lockup = document.getElementById('lockup'), markbox = document.getElementById('markbox'), flip = document.getElementById('flip');
+  var faces = [].slice.call(flip.querySelectorAll('.w'));
+  var G = {};
+  var GLASS = {x:.5236, foam:.243, line:.325}; // the glass in the last bar frames: centre, top of the foam, where foam meets beer
+  function ending(){
+    var vw = stage.clientWidth, vh = stage.clientHeight, stacked = getComputedStyle(lockup.firstElementChild).flexDirection === 'column';
+    G.fw = faces.map(function(f){ return f.offsetWidth; });
+    flip.style.width = G.fw[1] + 'px';
+    var mx = lockup.offsetLeft + markbox.offsetLeft, my = lockup.offsetTop + markbox.offsetTop, mw = markbox.offsetWidth, mh = markbox.offsetHeight;
+    // while the mark is alone it sits dead centre; the word then pushes the pair back to centre
+    G.dx = stacked ? 0 : vw/2 - (mx + mw/2);
+    G.dy = stacked ? (vh*.46) - (my + mh/2) : 0;
+    // The house plays out dead centre, where the finished mark will sit. At the cut into the bar shot the shot is framed
+    // (a scale and offset, held still from then on) so the line where foam meets beer lands on that centre.
+    var cx = mx + G.dx + mw/2, cy = my + G.dy + mh/2;
+    var bl = box.offsetLeft, bt = box.offsetTop, Px = bl + GLASS.x*bw, Py = bt + GLASS.line*bh;
+    var fs = Math.max(1, cx/(Px-bl), (vw-cx)/(bl+bw-Px), cy/(Py-bt), (vh-cy)/(bt+bh-Py));
+    G.fx = cx - fs*Px; G.fy = cy - fs*Py; G.fs = fs;
+    var gh = (GLASS.line-GLASS.foam)*bh*2*.92*fs, gw = gh*330/353;
+    var hx = cx - gw/2, hy = cy - gh/2, e = gh*136/353;
+    G.house = 'polygon(' + [[hx+gw/2,hy],[hx+gw,hy+e],[hx+gw,hy+gh],[hx,hy+gh],[hx,hy+e]].map(function(q){ return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px'; }).join(',') + ')';
+    G.full = 'polygon(' + [[hx+gw/2,0],[vw,0],[vw,vh],[0,vh],[0,0]].map(function(q){ return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px'; }).join(',') + ')';
+    // the beer door of the logo, in the same five-point order as the house so one shape can become the other
+    var X = function(u){ return hx + gw*u/330; }, Y = function(v){ return hy + gh*v/353; };
+    G.door = 'polygon(' + [[X(166),Y(226)],[X(208.5),Y(226)],[X(200),Y(343)],[X(132),Y(343)],[X(123.5),Y(226)]].map(function(q){ return q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px'; }).join(',') + ')';
+    // the logo starts there, the same size as the window, then grows into its place in the lockup
+    G.ms = gh/mh; G.mx = hx - (mx + G.dx); G.my = hy - (my + G.dy);
+  }
+
+  function render(force){
+    var i = Math.max(0, Math.min(N-1, Math.round(state.f)));
+    var k = nearest(i);
+    if (k < 0) return;
+    if (!force && k === current) return;
+    current = k;
+    var img = frames[k], W = base.width, H = base.height;
+    bctx.drawImage(img, 0, 0, W, H);
+    fctx.clearRect(0,0,W,H);
+    if (k <= SEG.row[1]){
+      fctx.save(); fctx.beginPath();
+      MASKS.forEach(function(poly){ poly.forEach(function(p,j){ var x=p[0]*W, y=p[1]*H; j?fctx.lineTo(x,y):fctx.moveTo(x,y); }); fctx.closePath(); });
+      fctx.clip(); fctx.drawImage(img, 0, 0, W, H); fctx.restore();
+    }
+  }
+
+  layout();
+  window.addEventListener('resize', function(){ layout(); ScrollTrigger.refresh(); });
+  // the word's width is only known once the wordmark and the serif have loaded
+  function remeasure(){ ending(); ScrollTrigger.refresh(); }
+  var w0 = flip.querySelector('img'); if (!w0.complete) w0.addEventListener('load', remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+
+  // Chapter rail
+  var rail = [].slice.call(document.querySelectorAll('#rail li'));
+  function chapter(p){
+    var c = p < .19 ? 0 : p < .38 ? 1 : p < .45 ? 2 : p < .71 ? 3 : p < .84 ? 4 : 5;
+    rail.forEach(function(li,j){ li.classList.toggle('on', j===c); });
+  }
+
+  // Overhead nights loop: fetched only near the end of the film, played only while it shows
+  var nv = document.querySelector('#nights video'), nOn = false, nLoaded = false;
+  var tall = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+  function nightsLoad(){ if(nLoaded) return; nLoaded = true; nv.poster = tall ? 'v/nights-tall.jpg' : 'v/nights.jpg'; nv.src = tall ? 'v/nights-tall.mp4' : 'v/nights.mp4'; nv.load(); }
+  function nights(t){
+    if (t > .8) nightsLoad();
+    var on = t > 1.05;
+    if (on !== nOn){ nOn = on; if(on){ var p = nv.play(); if(p && p.catch) p.catch(function(){}); } else nv.pause(); }
+  }
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) nv.pause(); else if(nOn) nv.play().catch(function(){}); });
+
+  // The scroll score: durations are shares of the pinned scroll (total 1)
+  var tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{trigger:'#hero', start:'top top', end:'bottom bottom', scrub:.6, invalidateOnRefresh:true, onUpdate:function(s){ var t=s.progress*tl.duration(); chapter(t); nights(t); }}});
+  tl.eventCallback('onUpdate', function(){ render(false); });
+
+  // 0–.18 · tank row: push in; the words slide out from behind the right-hand tank
+  tl.to(state, {f:SEG.row[1], duration:.18}, 0)
+    .fromTo(box, {scale:1}, {scale:1.12, duration:.18}, 0)
+    .fromTo('#weave .l1', {x:function(){return -bw*.09;}}, {x:0, duration:.14}, 0)
+    .fromTo('#weave .l2', {x:function(){return bw*.11;}}, {x:0, duration:.14}, 0)
+    .to('#intro', {opacity:0, y:-20, duration:.05}, .03)
+    .to(weave, {opacity:0, duration:.02}, .165)
+    .set(box, {scale:1.04}, .18)
+  // .18–.38 · brew day
+    .to(state, {f:SEG.grain[1], duration:.2}, .18)
+    .fromTo('#cap1', {opacity:0, y:30}, {opacity:1, y:0, duration:.03, ease:'power2.out'}, .2)
+    .to('#cap1', {opacity:0, y:-20, duration:.025}, .355)
+    .to(box, {scale:1, duration:.2}, .18)
+  // .38–.44 · the cellar
+    .to(state, {f:SEG.steel[1], duration:.06}, .38)
+    .fromTo('#cap2', {opacity:0, y:30}, {opacity:1, y:0, duration:.02, ease:'power2.out'}, .385)
+    .to('#cap2', {opacity:0, y:-20, duration:.015}, .43)
+  // .44–.70 · the pour: the longest beat; the glass fills as you scroll
+    .to(state, {f:SEG.pour[1], duration:.26}, .44)
+    .fromTo('#pour', {opacity:0, y:40}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, .5)
+    .to('#pour', {opacity:0, y:-30, duration:.03}, .67)
+  // .70–1.02 · the bar shot keeps playing in place, start to finish
+    .to(state, {f:SEG.bar[1], duration:.32}, .70)
+    .set(film, {x:function(){ return G.fx; }, y:function(){ return G.fy; }, scale:function(){ return G.fs; }}, .70)
+  // .76–.82 · Casita's house is drawn over the shot, dead centre
+    .fromTo('#hline', {strokeDasharray:1, strokeDashoffset:1, opacity:1}, {strokeDashoffset:0, duration:.06, ease:'power1.inOut'}, .76)
+  // .83–.90 · everything outside the house goes dark; the shot plays on inside it
+    .fromTo(lens, {clipPath:function(){ return G.full; }}, {clipPath:function(){ return G.house; }, duration:.07, ease:'power2.inOut'}, .83)
+    .to('#shade', {opacity:0, duration:.05}, .83)
+  // .95–.99 · the house closes down to the logo's beer door: the slate and the glass rim form around it, the footage keeps playing in the door
+    .to(lens, {clipPath:function(){ return G.door; }, duration:.04, ease:'power2.inOut'}, .95)
+    .fromTo('#hfill', {opacity:0}, {opacity:1, duration:.03}, .955)
+    .fromTo('#rim', {opacity:0}, {opacity:1, duration:.025}, .965)
+    .to('#hline', {opacity:0, duration:.03}, .97)
+  // 1.02–1.04 · the footage ends: the door takes the logo's amber
+    .fromTo('#beer', {opacity:0}, {opacity:1, duration:.02}, 1.02)
+    .set(lens, {visibility:'hidden'}, 1.04)
+  // 1.05–1.12 · behind it, the room comes back from above: overhead nights at Casita
+    .fromTo('#nights', {opacity:0}, {opacity:1, duration:.07, ease:'power1.inOut'}, 1.05)
+    .fromTo('#markbox', {x:function(){ return G.mx; }, y:function(){ return G.my; }, scale:function(){ return G.ms; }, transformOrigin:'0 0'}, {x:0, y:0, scale:1, duration:.07, ease:'power3.inOut'}, 1.04)
+  // 1.12–1.18 · the house slides left to make room for the words; the pair is centred as a whole
+    .fromTo(lockup, {x:function(){ return G.dx; }, y:function(){ return G.dy; }}, {x:0, y:0, duration:.06, ease:'power2.inOut'}, 1.12)
+  // 1.17–1.23 · "Hitch up." arrives to the right of the house
+    .fromTo('#flip .w1', {opacity:0, clipPath:'inset(0% 100% 0% 0%)', x:-20}, {opacity:1, clipPath:'inset(0% 0% 0% 0%)', x:0, duration:.06, ease:'power2.out'}, 1.17)
+  // 1.26–1.30 · it flips over to "Stay a while."
+    .to('#flip .w1', {rotationX:90, opacity:0, duration:.025, ease:'power2.in'}, 1.26)
+    .to(flip, {width:function(){ return G.fw[2]; }, duration:.04, ease:'power2.inOut'}, 1.26)
+    .fromTo('#flip .w2', {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.025, ease:'power2.out'}, 1.28)
+  // 1.33–1.37 · and finishes on CASITA
+    .to('#flip .w2', {rotationX:90, opacity:0, duration:.025, ease:'power2.in'}, 1.33)
+    .to(flip, {width:function(){ return G.fw[0]; }, duration:.04, ease:'power2.inOut'}, 1.33)
+    .fromTo('#flip .w0', {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.025, ease:'power2.out'}, 1.35)
+  // 1.38–1.47 · the way in
+    .fromTo('#final', {opacity:0, y:30}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, 1.38)
+    .to('.rail', {opacity:0, duration:.03}, 1.37)
+    .to({}, {duration:.04}, 1.43);
+
+  // Smooth scroll on desktop pointers only
+  if (window.Lenis && window.matchMedia('(pointer:fine)').matches){
+    var lenis = new Lenis({lerp:.09}); window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click', function(e){ var t=document.querySelector(a.getAttribute('href')); if(t){ e.preventDefault(); lenis.scrollTo(t); } }); });
+  }
+})();
+</script>
+<script>
+/* Below the hero: live sign and tonight line, the tap wall, the building walk, reveals, the three-step inquiry */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,r){ return (r||document).querySelector(s); }, $$ = function(s,r){ return [].slice.call((r||document).querySelectorAll(s)); };
+
+  // ---- Hours (demo values, to confirm), read in Wilson's time zone. [open, close] 24h; null = closed
+  var HOURS = {0:[13,19],1:null,2:[15,22],3:[15,22],4:[15,22],5:[15,22],6:[12,22]};
+  var NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function nowNY(){
+    try{
+      var o = {}; new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){ o[x.type]=x.value; });
+      return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday), h:(+o.hour)%24 + (+o.minute)/60};
+    }catch(e){ var n=new Date(); return {d:n.getDay(), h:n.getHours()+n.getMinutes()/60}; }
+  }
+  function t(h){ return h===12 ? 'noon' : h>12 ? (h-12)+'pm' : h+'am'; }
+  var n = nowNY(), today = HOURS[n.d], open = !!today && n.h>=today[0] && n.h<today[1], later = !!today && n.h<today[0];
+  var next = null; if (!open && !later){ for (var k=1;k<8;k++){ var d=(n.d+k)%7; if (HOURS[d]){ next = {k:k,d:d}; break; } } }
+  $('#state').textContent = open ? 'Open' : later ? 'Opening' : 'Closed';
+  $('#state').classList.toggle('shut', !open);
+  $('#till').textContent = open ? 'till ' + t(today[1]) + ' tonight' : later ? 'today at ' + t(today[0]) : 'back ' + (next.k===1?'tomorrow':NAMES[next.d]) + ' at ' + t(HOURS[next.d][0]);
+  var topOpen = $('.top .open');
+  if (topOpen){ topOpen.lastChild.textContent = open ? 'Open now till ' + t(today[1]) : later ? 'Opens at ' + t(today[0]) : 'Closed now'; if (!open) topOpen.querySelector('i').style.background = '#e39a7d'; }
+  var hrow = n.d>=2 && n.d<=5 ? 2 : n.d;
+  $$('#hrs li').forEach(function(li){ if (+li.dataset.day === hrow) li.classList.add('today'); });
+
+  // ---- This week: today's line leads; tap any day to see it (poster, photo and line all follow)
+  var li = $('#ledger li[data-day="' + n.d + '"]');
+  $$('#ledger li').forEach(function(x){ if (x.children[1].textContent === 'Closed') x.classList.add('off'); });
+  function showDay(d){
+    var x = $('#ledger li[data-day="' + d + '"]'); if (!x) return;
+    var isToday = d === n.d, hrs = HOURS[d], what = x.children[1].textContent, when = x.querySelector('.tm').textContent;
+    $$('#ledger li').forEach(function(y){ var on = y === x; y.classList.toggle('sel', on); y.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    $$('#wkimg figure').forEach(function(f){ f.classList.toggle('on', +f.dataset.day === d); });
+    $('#weekday').textContent = NAMES[d];
+    if (!hrs){
+      $('#tLab').textContent = isToday ? 'Tonight' : 'This week';
+      $('#tWhat').textContent = isToday ? 'Closed tonight.' : 'Closed Mondays.'; $('#tWhen').textContent = '';
+      $('#tSub').textContent = isToday ? 'Resting up. See you ' + (next ? NAMES[next.d] : 'soon') + '.' : (x.dataset.sub || '');
+    } else {
+      $('#tLab').textContent = isToday ? ((/pm/.test(when) && parseInt(when, 10) >= 5) ? 'Tonight' : 'Today') : 'This week';
+      $('#tWhat').textContent = what; $('#tWhen').textContent = when; $('#tSub').textContent = x.dataset.sub || '';
+    }
+  }
+  $$('#ledger li').forEach(function(x){
+    x.addEventListener('click', function(){ showDay(+x.dataset.day); });
+    x.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showDay(+x.dataset.day); } });
+  });
+  if (li){
+    li.classList.add('today'); showDay(n.d);
+    var what = li.children[1].textContent, when = li.querySelector('.tm').textContent;
+    var tn = $('.tonight');
+    if (tn){ tn.innerHTML = ''; var b = document.createElement('b'); b.textContent = today ? what + (when ? ', ' + when : '') : 'Closed tonight'; tn.appendChild(b); tn.appendChild(document.createTextNode(NAMES[n.d] + ' · ' + (today ? t(today[0]) + '–' + t(today[1]) : 'back tomorrow'))); }
+  }
+
+  // ---- Bar gets a solid backing once the hero is behind you
+  var top = $('.top'), hero = $('#hero');
+  function solid(){ top.classList.toggle('solid', window.scrollY > hero.offsetHeight - innerHeight*1.02); }
+  window.addEventListener('scroll', solid, {passive:true}); solid();
+
+  // ---- The tap wall: one bay forward at a time (hover on desktop, tap anywhere)
+  var bays = $$('#wall .tapb'), fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function pull(b){ bays.forEach(function(x){ var on = x===b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); }
+  bays.forEach(function(b){
+    b.addEventListener('click', function(){ pull(b); });
+    b.addEventListener('focus', function(){ pull(b); });
+    if (fine) b.addEventListener('mouseenter', function(){ pull(b); });
+  });
+
+  // ---- Once-only reveals
+  var targets = $$('.rv');
+  if (reduce || !('IntersectionObserver' in window)) targets.forEach(function(el){ el.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:0});
+    targets.forEach(function(el){ io.observe(el); });
+  }
+
+  // ---- Scroll-linked: walk the building sideways (desktop), the event room and whirligigs drift slightly
+  if (!reduce && window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    var mm = gsap.matchMedia();
+    gsap.fromTo('#whirlimg', {scale:1.1}, {scale:1, ease:'none', scrollTrigger:{trigger:'#whirlimg', start:'top bottom', end:'bottom 40%', scrub:true}});
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  }
+
+
+  // ---- v14 preview: the tap wall walk and the story (collage, manifesto fill, card to full bleed)
+  (function(){
+    var taps = $('#on-tap'), stage = $('#tstage'), track = $('#ttrack'), panels = $$('.tp', track), slides = $$('.ttrack > *'), trail = $('#trail');
+    var big = window.matchMedia('(min-width: 901px)');
+    var motion = !reduce && window.gsap && window.ScrollTrigger;
+    var cur = -1, wallST = null;
+    panels.forEach(function(p, i){
+      var b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = '<i>' + String(i+1).padStart(2,'0') + '</i><span></span>';
+      b.lastChild.textContent = p.querySelector('h3').textContent;
+      b.addEventListener('click', function(){ jump(i + 1); });
+      trail.appendChild(b);
+    });
+    var tbtn = $$('button', trail);
+    function setTap(i){
+      if (i === cur) return; cur = i; var p = slides[i];
+      stage.style.setProperty('--tint', p.style.getPropertyValue('--t'));
+      stage.style.setProperty('--acc', p.style.getPropertyValue('--a'));
+      tbtn.forEach(function(b, k){ var on = k === i - 1; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
+    }
+    function jump(i){
+      if (!wallST) return;
+      var y = wallST.start + (wallST.end - wallST.start) * i / (slides.length - 1);
+      if (window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({top:y, behavior:'smooth'});
+    }
+    setTap(0);
+
+    if (!motion){ taps.classList.add('swipe'); }
+    else {
+      var mm = gsap.matchMedia();
+      mm.add('(min-width: 901px)', function(){
+        taps.classList.remove('swipe');
+        var dist = function(){ return track.scrollWidth - window.innerWidth; };
+        var walk = gsap.to(track, {x:function(){ return -dist(); }, ease:'none', scrollTrigger:{
+          trigger:stage, start:'top top', end:function(){ return '+=' + dist() * .8; }, pin:true, scrub:.7, invalidateOnRefresh:true,
+          snap:{snapTo:1/(slides.length-1), duration:{min:.25, max:.7}, delay:.08, ease:'power2.inOut'},
+          onUpdate:function(s){ setTap(Math.round(s.progress * (slides.length-1))); }
+        }});
+        wallST = walk.scrollTrigger;
+        // each can drifts against the wall and settles upright as its panel arrives
+        panels.forEach(function(p){
+          gsap.fromTo(p.querySelector('.can'), {xPercent:26, rotation:5}, {xPercent:-26, rotation:-5, ease:'none',
+            scrollTrigger:{trigger:p, containerAnimation:walk, start:'left right', end:'right left', scrub:true}});
+          gsap.from(p.querySelector('.tx'), {opacity:0, ease:'none', scrollTrigger:{trigger:p, containerAnimation:walk, start:'left 70%', end:'left 15%', scrub:true}});
+        });
+        gsap.to('.fan', {xPercent:-30, ease:'none', scrollTrigger:{trigger:'.ti', containerAnimation:walk, start:'left left', end:'right left', scrub:true}});
+        return function(){ wallST = null; };
+      });
+      mm.add('(max-width: 900px)', function(){ taps.classList.add('swipe'); });
+    }
+    // phones: the colour still follows the card nearest the middle
+    track.addEventListener('scroll', function(){
+      if (!taps.classList.contains('swipe')) return;
+      var w = slides[0].offsetWidth + 12; setTap(Math.max(0, Math.min(slides.length-1, Math.round(track.scrollLeft / w))));
+    }, {passive:true});
+
+    // ---- Story: split the manifesto into words so each can light up as you read
+    var mani = $('#mani');
+    (function split(node){
+      [].slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3){
+          var f = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(w){
+            if (!w) return;
+            if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w));
+            else { var s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.appendChild(s); }
+          });
+          n.parentNode.replaceChild(f, n);
+        } else if (n.nodeType === 1) split(n);
+      });
+    })(mani);
+    if (!motion) return;
+
+    var words = $$('.w', mani);
+    gsap.to(words, {opacity:1, ease:'none', stagger:.5, scrollTrigger:{trigger:mani, start:'top 78%', end:'bottom 42%', scrub:.4}});
+
+    mm.add('(min-width: 901px)', function(){
+      // prints drift at their own speeds past the held headline
+      $$('#collage .pr').forEach(function(f){
+        var s = parseFloat(f.dataset.s) || 0;
+        gsap.fromTo(f, {y:function(){ return innerHeight * s * .9; }}, {y:function(){ return -innerHeight * s * .9; }, ease:'none',
+          scrollTrigger:{trigger:'#collage', start:'top bottom', end:'bottom top', scrub:true, invalidateOnRefresh:true}});
+      });
+      // the family photo opens from a card to the full screen, then the welcome lands
+      var g = gsap.timeline({scrollTrigger:{trigger:'#grow', start:'top top', end:'bottom bottom', scrub:.6}});
+      g.fromTo('#grow figure', {clipPath:'inset(20% 20% 20% 20% round 22px)'}, {clipPath:'inset(0% 0% 0% 0% round 0px)', ease:'power2.inOut', duration:.62}, 0)
+       .fromTo('#grow img', {scale:1.14}, {scale:1, ease:'power2.out', duration:.7}, 0)
+       .to('#grow .veil', {opacity:1, ease:'none', duration:.2}, .55)
+       .fromTo('#gcap', {opacity:0, y:40}, {opacity:1, y:0, ease:'power2.out', duration:.22}, .62)
+       .to({}, {duration:.16});
+    });
+  })();
+
+
+  // ---- v14 preview, the rest of the evening: the best review fills in, the room and the whirligigs drift, the name rises
+  (function(){
+    var lead = $('#leadq');
+    if (lead){
+      var f = document.createDocumentFragment();
+      lead.textContent.split(/(\s+)/).forEach(function(w){
+        if (!w) return;
+        if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w));
+        else { var s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.appendChild(s); }
+      });
+      lead.textContent = ''; lead.appendChild(f);
+    }
+    if (reduce || !window.gsap || !window.ScrollTrigger) return;
+    gsap.to($$('.w', lead), {opacity:1, ease:'none', stagger:.5, scrollTrigger:{trigger:lead, start:'top 80%', end:'bottom 45%', scrub:.4}});
+    gsap.fromTo('#wkimg', {yPercent:-6}, {yPercent:6, ease:'none', scrollTrigger:{trigger:'#week', start:'top bottom', end:'center top', scrub:true}});
+    gsap.fromTo('#evimg', {scale:1.12}, {scale:1, ease:'none', scrollTrigger:{trigger:'#events', start:'top bottom', end:'top top', scrub:true}});
+    gsap.fromTo('#ftword', {yPercent:45, opacity:.2}, {yPercent:0, opacity:1, ease:'power2.out', scrollTrigger:{trigger:'.ftword', start:'top bottom', end:'bottom bottom', scrub:.6}});
+  })();
+
+  // ---- Private events: three short questions. Demo only, nothing leaves the page
+  var form = $('#steps'), steps = $$('.step', form), cur = 1, occasion = '';
+  function go(s){ cur = s; steps.forEach(function(x){ x.classList.toggle('on', +x.dataset.s === s); }); $('#stepNo').textContent = s<4 ? s + ' of 3' : 'Sent'; $('#stepBar').style.transform = 'scaleX(' + Math.min(1, s/3) + ')'; var f = $('.step.on input, .step.on .opts button', form); if (f && s>1) f.focus({preventScroll:true}); }
+  $$('#occ button').forEach(function(b){ b.addEventListener('click', function(){ $$('#occ button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); occasion = b.textContent; }); });
+  $$('[data-next]', form).forEach(function(b){ b.addEventListener('click', function(){
+    var msg = $('.step.on .msg', form);
+    if (cur===1 && !occasion){ msg.textContent = 'Pick one to keep going.'; return; }
+    msg.textContent = ''; go(cur+1);
+  }); });
+  $$('[data-back]', form).forEach(function(b){ b.addEventListener('click', function(){ go(cur-1); }); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = $('.step.on .msg', form);
+    if (!form.name.value.trim() || !form.contact.value.trim()){ msg.textContent = 'Add your name and a way to reach you.'; return; }
+    $('#doneText').textContent = 'Thanks, ' + form.name.value.trim().split(' ')[0] + '. Your ' + occasion.toLowerCase() + ' inquiry would go straight to Rebecca on the live site.';
+    go(4);
+  });
+
+  // ---- Copy the phone number
+  $('#copy').addEventListener('click', function(){
+    var btn = this, done = function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy number'; }, 1800); };
+    var sel = function(){ var r = document.createRange(); r.selectNodeContents($('#num')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; };
+    try { navigator.clipboard.writeText('252-237-2337').then(done, sel); } catch(e){ sel(); }
+  });
+})();
+</script>
