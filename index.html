@@ -69,7 +69,7 @@ a{color:inherit}
 .top.solid{background:rgba(21,16,12,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 
 /* hero */
-.hero{position:relative;height:760vh}
+.hero{position:relative;height:100vh;height:100svh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0a08}
 .box{position:absolute;transform-origin:50% 38%;will-change:transform}
 .box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -102,6 +102,9 @@ a{color:inherit}
 .flip img.w{height:calc(var(--hh)*.4);width:auto;margin-top:calc(var(--hh)*-.2)}
 .flip span.w{font:400 calc(var(--hh)*.56)/1 var(--display);margin-top:calc(var(--hh)*-.31);letter-spacing:-.01em;color:var(--ink)}
 .flip .w{opacity:0}
+/* looping film: the lines play with it; the centre logo stays hidden */
+.lockup{visibility:hidden}
+.mark .hfill,.mark .rim,.mark .beer{opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .scrim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(0deg,rgba(13,9,6,.92) 0%,rgba(13,9,6,.7) 34%,rgba(13,9,6,0) 68%),linear-gradient(90deg,rgba(13,9,6,.55),rgba(13,9,6,0) 60%)}
@@ -652,11 +655,11 @@ body{margin:0}
 .tp .can.fit{background:#f3ead6}.tp .can.fit img{object-fit:contain;padding:6%;box-sizing:border-box}
 .tp .can.pos img{object-position:84% 50%}
 /* the whole menu */
-.menu{display:grid;gap:clamp(28px,4vw,48px);padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(90px,11vw,150px)}
+.menu{display:grid;gap:clamp(28px,4vw,48px);padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(90px,11vw,150px)}
 .mhead{display:grid;gap:16px;max-width:60ch}
 .mhead .lbl{color:#f3b54a}
-.mhead h3{font:400 clamp(44px,5.4vw,92px)/.92 var(--display);letter-spacing:-.012em}
-.mhead h3 em{color:#f3b54a}
+.mhead h2{font:400 clamp(44px,5.4vw,92px)/.92 var(--display);letter-spacing:-.012em}
+.mhead h2 em{color:#f3b54a}
 .mhead p{color:var(--soft);font-size:17px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:36px 40px;align-items:start}
 .mg{display:grid;min-width:0}
@@ -720,7 +723,7 @@ body{margin:0}
   .evinfo{grid-template-columns:minmax(0,1fr)}
   .taps.swipe .tp .dsc{font-size:15px}
 }
-@media (max-width:900px){.hero .intro{bottom:calc(124px + env(safe-area-inset-bottom,0px))}.hero .credit{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.hero .final{bottom:calc(118px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:900px){.hero .intro{bottom:calc(124px + env(safe-area-inset-bottom,0px))}.hero .credit{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.hero .final{bottom:calc(118px + env(safe-area-inset-bottom,0px))}.hero .cap{bottom:calc(164px + env(safe-area-inset-bottom,0px))}}
 </style>
 
 <header class="top">
@@ -778,25 +781,8 @@ body{margin:0}
 </section>
 
 <section class="ch taps" id="on-tap" aria-labelledby="tap-h">
-  <div class="tstage" id="tstage">
-    <div class="ttrack" id="ttrack">
-      <div class="ti" style="--t:#15100c;--a:#f3b54a">
-        <div class="tx"><span class="lbl">On tap · brewed a few feet from the bar</span><h2 id="tap-h">What's pouring <em>tonight.</em></h2><p>Eight of Casita's own, one at a time, each with the brewers' notes. The room takes the colour of whatever's pouring in front of you. The whole menu is below.</p><span class="hint lbl"><span class="hd">Keep scrolling</span><span class="hm">Swipe</span> to walk the wall →</span></div>
-        <div class="fan" aria-hidden="true"><img src="img/l/fiesta.jpg" alt=""><img src="img/l/zeitghost.jpg" alt=""><img src="img/l/myb.jpg" alt=""></div>
-      </div>
-      <article class="tp" style="--t:#3d3626;--a:#efe3c2"><div class="tx"><span class="num">Tap 01 <span>· 1 of 8</span></span><h3 class="long">The Lightest Thing We&#x27;ve Got</h3><p class="sty">Japanese rice lager · 3.8% ABV</p><p class="dsc">Beer brewed with pilsner malt, flaked rice, and crystal hops.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.56 out of 5 on Untappd · 66 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-the-lightest-thing-we-ve-got/5725014" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can none"><b>The Lightest Thing We&#x27;ve Got</b><small>No label art yet</small></div></article>
-      <article class="tp" style="--t:#4a2414;--a:#e8935a"><div class="tx"><span class="num">Tap 02 <span>· 2 of 8</span></span><h3>Mars the Marzen</h3><p class="sty">Märzen · 6.2% ABV</p><p class="dsc">Mars the Marzen is brewed with Munich, Vienna and pilsner malt and was hopped with Czech Saaz hops. Mars the Marzen is a true Marzen style lager dedicated to the Casita Brew Dog Mars. It’s color is reminescent of Mars’ coat and has the proper malty backbone that is expected with this brew. Cheers for Mars!</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.93 out of 5 on Untappd · 97 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-mars-the-marzen/6431744" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can pos"><img src="img/l/mars.jpg" alt="Mars the Marzen label art" loading="lazy"></div></article>
-      <article class="tp" style="--t:#1f3d14;--a:#a6e063"><div class="tx"><span class="num">Tap 03 <span>· 3 of 8</span></span><h3 class="long">Fiesta Fiesta Lime Lager</h3><p class="sty">Chili beer · 4.5% ABV</p><p class="dsc">Cerveza preparada with Tajin, Lime, Black Pepper, and Chili Peppers.</p><span class="co">Collaboration with Salud Cerveceria</span><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.78 out of 5 on Untappd · 1,938 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-fiesta-fiesta-lime-lager/3886340" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/fiesta.jpg" alt="Fiesta Fiesta Lime Lager label art" loading="lazy"></div></article>
-      <article class="tp" style="--t:#0f3b3b;--a:#5fd3c4"><div class="tx"><span class="num">Tap 05 <span>· 4 of 8</span></span><h3>Zeitghost</h3><p class="sty">American IPA · 5.8% ABV</p><p class="dsc">Zeitghost returns! This West Coast style has the taste of pine with a hint of mint and apricot. Brewed with Chinook and Cascade, Zeitghost packs a hoppy bite with some remorse. Beware the Zeitghost.</p><span class="co">Collaboration with New Anthem Beer Project</span><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.97 out of 5 on Untappd · 841 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-zeitghost/3726815" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/zeitghost.jpg" alt="Zeitghost label art" loading="lazy"></div></article>
-      <article class="tp" style="--t:#272c40;--a:#e7c27a"><div class="tx"><span class="num">Tap 06 <span>· 5 of 8</span></span><h3 class="long">Mountaintop Barrel Aged Belgian Quad</h3><p class="sty">Belgian quadrupel · 14% ABV</p><p class="dsc">Belgian Quad Brewed with a variety of Bohemian and Belgian malts. Aged 8 months in bourbon barrels creating a boozy and rich brew. Mountaintop is a specialty release for this year’s Oktoberfest. Prost!</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 4.25 out of 5 on Untappd · 14 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-mountaintop-barrel-aged-belgian-quad/6923701" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can fit"><img src="img/l/mountaintop.jpg" alt="Mountaintop Barrel Aged Belgian Quad label art" loading="lazy"></div></article>
-      <article class="tp" style="--t:#4d3507;--a:#f0bf45"><div class="tx"><span class="num">Tap 10 <span>· 6 of 8</span></span><h3>Dia De Trigo</h3><p class="sty">Hefeweizen · 6% ABV</p><p class="dsc">Beer brewed with wheat and pilsner malt. Clove and banana are prevalent in its cloudy nature. Hoy es el Dia de Trigo.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.60 out of 5 on Untappd · 50 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-dia-de-trigo/6247335" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/trigo.jpg" alt="Dia De Trigo label art" loading="lazy"></div></article>
-      <article class="tp" style="--t:#4a1620;--a:#f29aa4"><div class="tx"><span class="num">Tap 11 <span>· 7 of 8</span></span><h3>Mind Your Business</h3><p class="sty">Fruited sour · 4.5% ABV</p><p class="dsc">Benjamin Franklin embodied curiosity, wit, and self-made success. an inventor, writer, and statesman who urged unity through his famous “Join, or Die.” This strawberry sour with vanilla reflects that spirit: bright and lively with a smooth, balanced finish. Like Benjamin Franklin himself, it’s a reminder to trust your craft and mind your business.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.65 out of 5 on Untappd · 35 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-mind-your-business/6757677" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/myb.jpg" alt="Mind Your Business label art" loading="lazy"></div></article>
-      <article class="tp" style="--t:#3d3110;--a:#e9cd6f"><div class="tx"><span class="num">Tap 12 <span>· 8 of 8</span></span><h3>Muggle&#x27;s Brew</h3><p class="sty">Hazy IPA · 7.6% ABV</p><p class="dsc">Brewed in the 2026 Class for Potions and Pints at Wizarding Weekend, Muggle’s Brew was an amalgamation of minds to come up with the hopping regime while learning about the magic of brewing. Brewed with Dolcita, Mosaic and Citra, Muggle’s Brew is bold and potent.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.68 out of 5 on Untappd · 40 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-muggle-s-brew/6910614" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can fit"><img src="img/l/muggles.jpg" alt="Muggle&#x27;s Brew label art" loading="lazy"></div></article>
-    </div>
-    <div class="trail" id="trail" aria-label="Jump to a tap"></div>
-  </div>
   <div class="menu pad" id="menu">
-    <div class="mhead"><span class="lbl">The whole menu</span><h3>Every pour, <em>tap by tap.</em></h3><p>Tap a drink for the brewers' notes, its Untappd rating and a link to the full page. Sizes are 9oz and 16oz unless noted.</p></div>
+    <div class="mhead"><span class="lbl">On tap · the whole menu</span><h2 id="tap-h">Every pour, <em>tap by tap.</em></h2><p>Tap a drink for the brewers' notes, its Untappd rating and a link to the full page. Sizes are 9oz and 16oz unless noted.</p></div>
     <div class="mgrid"><section class="mg"><h4>Lagers &amp; ales</h4><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>1</i>The Lightest Thing We&#x27;ve Got</b><small>Japanese rice lager · 3.8%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Beer brewed with pilsner malt, flaked rice, and crystal hops.</p><span class="rt">Rated 3.56 out of 5 on Untappd · 66 ratings</span><a href="https://untappd.com/b/casita-brewing-company-the-lightest-thing-we-ve-got/5725014" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/fiesta.jpg" alt="" loading="lazy"><span class="nm"><b><i>3</i>Fiesta Fiesta Lime Lager</b><small>Chili beer · 4.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Cerveza preparada with Tajin, Lime, Black Pepper, and Chili Peppers.</p><span class="by">Collaboration with Salud Cerveceria</span><span class="rt">Rated 3.78 out of 5 on Untappd · 1,938 ratings</span><a href="https://untappd.com/b/casita-brewing-company-fiesta-fiesta-lime-lager/3886340" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/fuego.jpg" alt="" loading="lazy"><span class="nm"><b><i>4</i>Fiesta Fiesta del fuego</b><small>American light lager · 4.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>You asked for more heat in Fiesta Fiesta, YOU GOT MORE HEAT IN FIESTA FIESTA! This beer was brewed with Lime, Black Pepper, Tajin, and Chili Peppers. Lime Lager with Heat!</p><span class="rt">Rated 3.88 out of 5 on Untappd · 445 ratings</span><a href="https://untappd.com/b/casita-brewing-company-fiesta-fiesta-del-fuego/4328602" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>IPA</h4><details class="dr"><summary><img src="img/l/zeitghost.jpg" alt="" loading="lazy"><span class="nm"><b><i>5</i>Zeitghost</b><small>American IPA · 5.8%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Zeitghost returns! This West Coast style has the taste of pine with a hint of mint and apricot. Brewed with Chinook and Cascade, Zeitghost packs a hoppy bite with some remorse. Beware the Zeitghost.</p><span class="by">Collaboration with New Anthem Beer Project</span><span class="rt">Rated 3.97 out of 5 on Untappd · 841 ratings</span><a href="https://untappd.com/b/casita-brewing-company-zeitghost/3726815" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/muggles.jpg" alt="" loading="lazy"><span class="nm"><b><i>12</i>Muggle&#x27;s Brew</b><small>Hazy IPA · 7.6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Brewed in the 2026 Class for Potions and Pints at Wizarding Weekend, Muggle’s Brew was an amalgamation of minds to come up with the hopping regime while learning about the magic of brewing. Brewed with Dolcita, Mosaic and Citra, Muggle’s Brew is bold and potent.</p><span class="rt">Rated 3.68 out of 5 on Untappd · 40 ratings</span><a href="https://untappd.com/b/casita-brewing-company-muggle-s-brew/6910614" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Oktoberfest</h4><details class="dr"><summary><img src="img/l/mars.jpg" alt="" loading="lazy"><span class="nm"><b><i>2</i>Mars the Marzen</b><small>Märzen · 6.2%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Mars the Marzen is brewed with Munich, Vienna and pilsner malt and was hopped with Czech Saaz hops. Mars the Marzen is a true Marzen style lager dedicated to the Casita Brew Dog Mars. It’s color is reminescent of Mars’ coat and has the proper malty backbone that is expected with this brew. Cheers for Mars!</p><span class="rt">Rated 3.93 out of 5 on Untappd · 97 ratings</span><a href="https://untappd.com/b/casita-brewing-company-mars-the-marzen/6431744" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/trigo.jpg" alt="" loading="lazy"><span class="nm"><b><i>10</i>Dia De Trigo</b><small>Hefeweizen · 6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Beer brewed with wheat and pilsner malt. Clove and banana are prevalent in its cloudy nature. Hoy es el Dia de Trigo.</p><span class="rt">Rated 3.60 out of 5 on Untappd · 50 ratings</span><a href="https://untappd.com/b/casita-brewing-company-dia-de-trigo/6247335" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/mountaintop.jpg" alt="" loading="lazy"><span class="nm"><b><i>6</i>Mountaintop Barrel Aged Belgian Quad</b><small>Belgian quadrupel · 14%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>Belgian Quad Brewed with a variety of Bohemian and Belgian malts. Aged 8 months in bourbon barrels creating a boozy and rich brew. Mountaintop is a specialty release for this year’s Oktoberfest. Prost!</p><span class="rt">Rated 4.25 out of 5 on Untappd · 14 ratings</span><a href="https://untappd.com/b/casita-brewing-company-mountaintop-barrel-aged-belgian-quad/6923701" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Red, brown &amp; stout</h4><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>7</i>Variance: VAR-001</b><small>Imperial stout · 9.4%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>A bold, stripped-down imperial stout—rich roast, dark chocolate, and a smooth, warming finish. Full-bodied, balanced, and brewed to let the stout speak for itself.</p><span class="rt">Rated 3.80 out of 5 on Untappd · 24 ratings</span><a href="https://untappd.com/b/casita-brewing-company-variance-var-001/6392897" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>8</i>Beholder</b><small>Traditional bock · 6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Made with NC malts from Epiphany and traditional german hops, this bock is best enjoyed with friends. In collaboration with our good friends from Tarboro Brewing Company, Timber Waters Brewing and Duck Rabbit, this bock is a tribute to eastern NC brewing and Duck Rabbit Brewing. Beholder is specifically a nod to Duck Rabbit’s logo and concept. Beauty is in the eye of the beholder.</p><span class="by">Collaboration with Tarboro Brewing Company</span><span class="rt">Rated 3.85 out of 5 on Untappd · 22 ratings</span><a href="https://untappd.com/b/casita-brewing-company-beholder/6739037" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Sours</h4><details class="dr"><summary><img src="img/l/myb.jpg" alt="" loading="lazy"><span class="nm"><b><i>11</i>Mind Your Business</b><small>Fruited sour · 4.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Benjamin Franklin embodied curiosity, wit, and self-made success. an inventor, writer, and statesman who urged unity through his famous “Join, or Die.” This strawberry sour with vanilla reflects that spirit: bright and lively with a smooth, balanced finish. Like Benjamin Franklin himself, it’s a reminder to trust your craft and mind your business.</p><span class="rt">Rated 3.65 out of 5 on Untappd · 35 ratings</span><a href="https://untappd.com/b/casita-brewing-company-mind-your-business/6757677" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Cider, seltzer &amp; tea</h4><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>9</i>The T In Wilson Hard Peach Tea</b><small>Hard seltzer · 5.2%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Sweet peach tea with a touch of brewery magic</p><span class="rt">Rated 3.89 out of 5 on Untappd · 27 ratings</span><a href="https://untappd.com/b/casita-brewing-company-the-t-in-wilson-hard-peach-tea/6311601" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><ul class="sm"><li><span><i>13</i>Cherry Tree</span><span>12oz</span></li></ul><details class="dr"><summary><img src="img/l/flatrock.jpg" alt="" loading="lazy"><span class="nm"><b><i>16</i>Semi-Dry Apple Cider</b><small>Dry cider · 6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Semi-Dry Apple Cider</p><span class="by">Flat Rock Cider Company · Flat Rock, NC</span><span class="rt">Rated 3.53 out of 5 on Untappd · 1,186 ratings</span><a href="https://untappd.com/b/flat-rock-cider-company-semi-dry-apple/2784112" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Wine</h4><ul class="sm"><li><span>Chardonnay</span><span>9oz</span></li><li><span>Pinot Grigio</span><span>9oz</span></li><li><span><i>15</i>Prosecco, Vivissimo Vino Frizzante</span><span>9oz</span></li><li><span>Red blend</span><span>9oz</span></li><li><span>Riesling Spätlese</span><span>9oz</span></li><li><span>Rosé</span><span>9oz</span></li></ul></section><section class="mg"><h4>Cocktails</h4><ul class="sm"><li><span><i>14</i>Casitarita</span><span>16oz · $11</span></li><li><span>Mimosa</span><span></span></li><li><span>A&amp;B mixed drink</span><span>$8</span></li><li><span>Cocktail of the month</span><span>$10</span></li></ul></section><section class="mg"><h4>Slushies</h4><ul class="sm"><li><span>Slushie, non-alcoholic</span><span>9oz · 16oz</span></li><li><span>Sparkling Slush, with prosecco</span><span>16oz</span></li><li><span>Royal Slush, with liquor</span><span>16oz · $10</span></li></ul></section><section class="mg"><h4>Flights</h4><ul class="sm"><li><span>Beer flight</span><span>$12</span></li></ul></section><section class="mg"><h4>On deck · coming soon</h4><details class="dr"><summary><img src="img/l/conductor.jpg" alt="" loading="lazy"><span class="nm"><b>The Faithful Conductor</b><small>Imperial stout, barrel-aged · 11.2%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>Guided by faith in God and the North Star, Harriet Tubman led hundreds of slaves to freedom and helped ignite the abolitionist cause. Later, she fought for women’s suffrage with the same conviction that carried her through the darkness. “The Faithful Conductor” honors her courage and grace—an Apple Brandy &amp; Bourbon Barrel-Aged Imperial Stout layered with dark cocoa, toasted oak, and apple tartness, balanced in strength, depth, and enduring spirit that still lights the way.</p><span class="rt">Rated 3.95 out of 5 on Untappd · 105 ratings</span><a href="https://untappd.com/b/casita-brewing-company-the-faithful-conductor/6470945" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/mre.jpg" alt="" loading="lazy"><span class="nm"><b>MRE: Menu 09 Marshmallow Hazelnut Crunch</b><small>Imperial stout · 13.1%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>A pastry stout loaded with creamy marshmallow, nutty hazelnut, rich chocolate and those flaky melt in your mouth wafers. Cheers! MRE is our line of Mini-Rotating-Experiment non-barrel aged stout beers.</p><span class="by">Forgotten Road Ales · Graham, NC</span><span class="rt">Rated 4.28 out of 5 on Untappd · 11 ratings</span><a href="https://untappd.com/b/forgotten-road-ales-mre-menu-09-marshmallow-hazelnut-crunch/7686665" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/tarboro.jpg" alt="" loading="lazy"><span class="nm"><b>Tarboroughaus</b><small>Munich dunkel lager · 5.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Meet the Tarboroughaus Dunkel Lager! Deep brown, topped with creamy, tan head, this rich malty lager has aromas of caramel, hazelnut and chocolate that last throughout the finish. Brewed with bartender Andy Harding, this lager is still surprisingly light in character and a great addition to any Fall lineup. Prost!</p><span class="by">Tarboro Brewing Company · Tarboro, NC</span><span class="rt">Rated 3.77 out of 5 on Untappd · 279 ratings</span><a href="https://untappd.com/b/tarboro-brewing-company-tarboroughaus/3507981" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b>Barrel Aged Querido Y Perdido (2026)</b><small>Imperial stout, barrel-aged · 13%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>Imperial Stout conditioned on cacao nibs, vanilla, cinnamon and chili peppers. Then aged in bourbon barrels. This is a 12 month barreled blend of two different bourbon barrels.</p><span class="rt">Rated 4.33 out of 5 on Untappd · 16 ratings</span><a href="https://untappd.com/b/casita-brewing-company-barrel-aged-querido-y-perdido-2026/7674158" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section></div>
     <span class="note">From Casita's Untappd menu, updated November 27, 2026. On the live site this list would update itself from Untappd.</span>
   </div>
@@ -1066,7 +1052,7 @@ body{margin:0}
   function ending(){
     var vw = stage.clientWidth, vh = stage.clientHeight, stacked = getComputedStyle(lockup.firstElementChild).flexDirection === 'column';
     G.fw = faces.map(function(f){ return f.offsetWidth; });
-    flip.style.width = G.fw[1] + 'px';
+    flip.style.width = G.fw[0] + 'px';
     var mx = lockup.offsetLeft + markbox.offsetLeft, my = lockup.offsetTop + markbox.offsetTop, mw = markbox.offsetWidth, mh = markbox.offsetHeight;
     // while the mark is alone it sits dead centre; the word then pushes the pair back to centre
     G.dx = stacked ? 0 : vw/2 - (mx + mw/2);
@@ -1129,66 +1115,42 @@ body{margin:0}
   }
   document.addEventListener('visibilitychange', function(){ if(document.hidden) nv.pause(); else if(nOn) nv.play().catch(function(){}); });
 
-  // The scroll score: durations are shares of the pinned scroll (total 1)
-  var tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{trigger:'#hero', start:'top top', end:'bottom bottom', scrub:.6, invalidateOnRefresh:true, onUpdate:function(s){ var t=s.progress*tl.duration(); chapter(t); nights(t); }}});
-  tl.eventCallback('onUpdate', function(){ render(false); });
+  // The film plays by itself and loops; its lines play with it (seconds)
+  var rows = [[0,3.2],[3.2,6.6],[6.6,8.4],[8.4,12.2],[12.2,14.6]];
+  function chapterAt(t){ for (var c=0;c<rows.length;c++){ if (t < rows[c][1]) break; } c = Math.min(c, rows.length-1); rail.forEach(function(li,j){ li.classList.toggle('on', j===c); }); }
+  var tl = gsap.timeline({repeat:-1, defaults:{ease:'none'}, onUpdate:function(){ render(false); chapterAt(tl.time()); }});
+  tl.set(state, {f:0}, 0)
+    .fromTo(box, {opacity:0}, {opacity:1, duration:.5}, 0)
+  // tank row: push in; "Brewed here." slides out from behind the right-hand tank
+    .to(state, {f:SEG.row[1], duration:3.2}, 0)
+    .fromTo(box, {scale:1}, {scale:1.12, duration:3.2}, 0)
+    .fromTo(weave, {opacity:1}, {opacity:1, duration:.01}, 0)
+    .fromTo('#weave .l1', {x:function(){return -bw*.09;}}, {x:0, duration:2.2, ease:'power2.out'}, .3)
+    .fromTo('#weave .l2', {x:function(){return bw*.11;}}, {x:0, duration:2.2, ease:'power2.out'}, .3)
+    .to(weave, {opacity:0, duration:.35}, 2.8)
+    .fromTo('#intro', {opacity:1, y:0}, {opacity:0, y:-16, duration:.4}, 2.8)
+    .set(box, {scale:1.04}, 3.2)
+  // brew day
+    .to(state, {f:SEG.grain[1], duration:3.4}, 3.2)
+    .to(box, {scale:1, duration:3.4}, 3.2)
+    .fromTo('#cap1', {opacity:0, y:30}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, 3.5)
+    .to('#cap1', {opacity:0, y:-20, duration:.4}, 6.1)
+  // the cellar
+    .to(state, {f:SEG.steel[1], duration:1.8}, 6.6)
+    .fromTo('#cap2', {opacity:0, y:30}, {opacity:1, y:0, duration:.5, ease:'power2.out'}, 6.7)
+    .to('#cap2', {opacity:0, y:-20, duration:.35}, 8.0)
+  // the pour
+    .to(state, {f:SEG.pour[1], duration:3.8}, 8.4)
+    .fromTo('#pour', {opacity:0, y:40}, {opacity:1, y:0, duration:.7, ease:'power2.out'}, 8.9)
+    .to('#pour', {opacity:0, y:-30, duration:.45}, 11.6)
+  // the bar, then a soft dip back to the start
+    .to(state, {f:SEG.bar[1], duration:2.4}, 12.2)
+    .fromTo('#intro', {opacity:0, y:16}, {opacity:1, y:0, duration:.5, immediateRender:false}, 12.6)
+    .to(box, {opacity:0, duration:.4}, 14.2);
 
-  // 0–.18 · tank row: push in; the words slide out from behind the right-hand tank
-  tl.to(state, {f:SEG.row[1], duration:.18}, 0)
-    .fromTo(box, {scale:1}, {scale:1.12, duration:.18}, 0)
-    .fromTo('#weave .l1', {x:function(){return -bw*.09;}}, {x:0, duration:.14}, 0)
-    .fromTo('#weave .l2', {x:function(){return bw*.11;}}, {x:0, duration:.14}, 0)
-    .to('#intro', {opacity:0, y:-20, duration:.05}, .03)
-    .to(weave, {opacity:0, duration:.02}, .165)
-    .set(box, {scale:1.04}, .18)
-  // .18–.38 · brew day
-    .to(state, {f:SEG.grain[1], duration:.2}, .18)
-    .fromTo('#cap1', {opacity:0, y:30}, {opacity:1, y:0, duration:.03, ease:'power2.out'}, .2)
-    .to('#cap1', {opacity:0, y:-20, duration:.025}, .355)
-    .to(box, {scale:1, duration:.2}, .18)
-  // .38–.44 · the cellar
-    .to(state, {f:SEG.steel[1], duration:.06}, .38)
-    .fromTo('#cap2', {opacity:0, y:30}, {opacity:1, y:0, duration:.02, ease:'power2.out'}, .385)
-    .to('#cap2', {opacity:0, y:-20, duration:.015}, .43)
-  // .44–.70 · the pour: the longest beat; the glass fills as you scroll
-    .to(state, {f:SEG.pour[1], duration:.26}, .44)
-    .fromTo('#pour', {opacity:0, y:40}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, .5)
-    .to('#pour', {opacity:0, y:-30, duration:.03}, .67)
-  // .70–1.02 · the bar shot keeps playing in place, start to finish
-    .to(state, {f:SEG.bar[1], duration:.32}, .70)
-    .set(film, {x:function(){ return G.fx; }, y:function(){ return G.fy; }, scale:function(){ return G.fs; }}, .70)
-  // .76–.82 · Casita's house is drawn over the shot, dead centre
-    .fromTo('#hline', {strokeDasharray:1, strokeDashoffset:1, opacity:1}, {strokeDashoffset:0, duration:.06, ease:'power1.inOut'}, .76)
-  // .83–.90 · everything outside the house goes dark; the shot plays on inside it
-    .fromTo(lens, {clipPath:function(){ return G.full; }}, {clipPath:function(){ return G.house; }, duration:.07, ease:'power2.inOut'}, .83)
-    .to('#shade', {opacity:0, duration:.05}, .83)
-  // .95–.99 · the house closes down to the logo's beer door: the slate and the glass rim form around it, the footage keeps playing in the door
-    .to(lens, {clipPath:function(){ return G.door; }, duration:.04, ease:'power2.inOut'}, .95)
-    .fromTo('#hfill', {opacity:0}, {opacity:1, duration:.03}, .955)
-    .fromTo('#rim', {opacity:0}, {opacity:1, duration:.025}, .965)
-    .to('#hline', {opacity:0, duration:.03}, .97)
-  // 1.02–1.04 · the footage ends: the door takes the logo's amber
-    .fromTo('#beer', {opacity:0}, {opacity:1, duration:.02}, 1.02)
-    .set(lens, {visibility:'hidden'}, 1.04)
-  // 1.05–1.12 · behind it, the room comes back from above: overhead nights at Casita
-    .fromTo('#nights', {opacity:0}, {opacity:1, duration:.07, ease:'power1.inOut'}, 1.05)
-    .fromTo('#markbox', {x:function(){ return G.mx; }, y:function(){ return G.my; }, scale:function(){ return G.ms; }, transformOrigin:'0 0'}, {x:0, y:0, scale:1, duration:.07, ease:'power3.inOut'}, 1.04)
-  // 1.12–1.18 · the house slides left to make room for the words; the pair is centred as a whole
-    .fromTo(lockup, {x:function(){ return G.dx; }, y:function(){ return G.dy; }}, {x:0, y:0, duration:.06, ease:'power2.inOut'}, 1.12)
-  // 1.17–1.23 · "Hitch up." arrives to the right of the house
-    .fromTo('#flip .w1', {opacity:0, clipPath:'inset(0% 100% 0% 0%)', x:-20}, {opacity:1, clipPath:'inset(0% 0% 0% 0%)', x:0, duration:.06, ease:'power2.out'}, 1.17)
-  // 1.26–1.30 · it flips over to "Stay a while."
-    .to('#flip .w1', {rotationX:90, opacity:0, duration:.025, ease:'power2.in'}, 1.26)
-    .to(flip, {width:function(){ return G.fw[2]; }, duration:.04, ease:'power2.inOut'}, 1.26)
-    .fromTo('#flip .w2', {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.025, ease:'power2.out'}, 1.28)
-  // 1.31–1.42 · and finishes on CASITA, held a beat before the way in
-    .to('#flip .w2', {rotationX:90, opacity:0, duration:.025, ease:'power2.in'}, 1.31)
-    .to(flip, {width:function(){ return G.fw[0]; }, duration:.04, ease:'power2.inOut'}, 1.31)
-    .fromTo('#flip .w0', {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.025, ease:'power2.out'}, 1.33)
-  // 1.38–1.47 · the way in
-    .fromTo('#final', {opacity:0, y:30}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, 1.42)
-    .to('.rail', {opacity:0, duration:.03}, 1.41)
-    .to({}, {duration:.08}, 1.47);
+  // Rest the film once the hero is off screen
+  ScrollTrigger.create({trigger:'#hero', start:'top top', end:'bottom top', onLeave:function(){ tl.pause(); }, onEnterBack:function(){ tl.play(); }});
+
 
   // Smooth scroll on desktop pointers only
   if (window.Lenis && window.matchMedia('(pointer:fine)').matches){
@@ -1257,7 +1219,7 @@ body{margin:0}
 
   // ---- Bar gets a solid backing once the hero is behind you
   var top = $('.top'), hero = $('#hero');
-  function solid(){ top.classList.toggle('solid', window.scrollY > hero.offsetHeight - innerHeight*1.02); }
+  function solid(){ top.classList.toggle('solid', window.scrollY > hero.offsetHeight - 90); }
   window.addEventListener('scroll', solid, {passive:true}); solid();
 
   // ---- The tap wall: one bay forward at a time (hover on desktop, tap anywhere)
@@ -1288,60 +1250,7 @@ body{margin:0}
 
   // ---- v14 preview: the tap wall walk and the story (collage, manifesto fill, card to full bleed)
   (function(){
-    var taps = $('#on-tap'), stage = $('#tstage'), track = $('#ttrack'), panels = $$('.tp', track), slides = $$('.ttrack > *'), trail = $('#trail');
-    var big = window.matchMedia('(min-width: 901px)');
     var motion = !reduce && window.gsap && window.ScrollTrigger;
-    var cur = -1, wallST = null;
-    panels.forEach(function(p, i){
-      var b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = '<i>' + String(i+1).padStart(2,'0') + '</i><span></span>';
-      b.lastChild.textContent = p.querySelector('h3').textContent;
-      b.addEventListener('click', function(){ jump(i + 1); });
-      trail.appendChild(b);
-    });
-    var tbtn = $$('button', trail);
-    function setTap(i){
-      if (i === cur) return; cur = i; var p = slides[i];
-      stage.style.setProperty('--tint', p.style.getPropertyValue('--t'));
-      stage.style.setProperty('--acc', p.style.getPropertyValue('--a'));
-      tbtn.forEach(function(b, k){ var on = k === i - 1; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'true' : 'false'); });
-    }
-    function jump(i){
-      if (!wallST) return;
-      var y = wallST.start + (wallST.end - wallST.start) * i / (slides.length - 1);
-      if (window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({top:y, behavior:'smooth'});
-    }
-    setTap(0);
-
-    if (!motion){ taps.classList.add('swipe'); }
-    else {
-      var mm = gsap.matchMedia();
-      mm.add('(min-width: 901px)', function(){
-        taps.classList.remove('swipe');
-        var dist = function(){ return track.scrollWidth - window.innerWidth; };
-        var walk = gsap.to(track, {x:function(){ return -dist(); }, ease:'none', scrollTrigger:{
-          trigger:stage, start:'top top', end:function(){ return '+=' + dist() * .8; }, pin:true, scrub:.7, invalidateOnRefresh:true,
-          snap:{snapTo:1/(slides.length-1), duration:{min:.25, max:.7}, delay:.08, ease:'power2.inOut'},
-          onUpdate:function(s){ setTap(Math.round(s.progress * (slides.length-1))); }
-        }});
-        wallST = walk.scrollTrigger;
-        // each can drifts against the wall and settles upright as its panel arrives
-        panels.forEach(function(p){
-          gsap.fromTo(p.querySelector('.can'), {xPercent:26, rotation:5}, {xPercent:-26, rotation:-5, ease:'none',
-            scrollTrigger:{trigger:p, containerAnimation:walk, start:'left right', end:'right left', scrub:true}});
-          gsap.from(p.querySelector('.tx'), {opacity:0, ease:'none', scrollTrigger:{trigger:p, containerAnimation:walk, start:'left 70%', end:'left 15%', scrub:true}});
-        });
-        gsap.to('.fan', {xPercent:-30, ease:'none', scrollTrigger:{trigger:'.ti', containerAnimation:walk, start:'left left', end:'right left', scrub:true}});
-        return function(){ wallST = null; };
-      });
-      mm.add('(max-width: 900px)', function(){ taps.classList.add('swipe'); });
-    }
-    // phones: the colour still follows the card nearest the middle
-    track.addEventListener('scroll', function(){
-      if (!taps.classList.contains('swipe')) return;
-      var w = slides[0].offsetWidth + 12; setTap(Math.max(0, Math.min(slides.length-1, Math.round(track.scrollLeft / w))));
-    }, {passive:true});
-
     // ---- Story: split the manifesto into words so each can light up as you read
     var mani = $('#mani');
     (function split(node){
