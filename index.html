@@ -571,7 +571,9 @@ body{margin:0}
 .vscard li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(241,233,220,.14);font-size:15px}
 .vscard li.today{color:#f3b54a}
 .vscard .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.vscard .btn{padding:12px 16px;font-size:14px}
+.vscard .btn{padding:12px 16px;font-size:14px;background:#f3b54a;color:#1a120a}
+.vscard .btn.ghost{background:transparent;color:#f1e9dc;box-shadow:inset 0 0 0 1px rgba(241,233,220,.55)}
+.vscard .btn.ghost:hover{box-shadow:inset 0 0 0 1px #f3b54a;color:#f3b54a}
 .vscard .note{font-size:13px;color:rgba(241,233,220,.5)}
 .vsphone{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px 40px;padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid rgba(42,29,20,.18)}
 .vsphone .num{font:400 clamp(56px,10.6vw,196px)/.9 var(--display);letter-spacing:-.02em;color:#2a1d14;white-space:nowrap}
@@ -628,7 +630,86 @@ body{margin:0}
 @media (prefers-reduced-motion:reduce){
   .lead blockquote .w{opacity:1}
 }
-@media (max-width:900px){.hero .intro{bottom:calc(124px + env(safe-area-inset-bottom,0px))}.hero .credit{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+
+/* tap wall: brewers' notes */
+.tp .dsc{font-size:clamp(15px,1.15vw,17px);line-height:1.55;color:rgba(241,233,220,.78);max-width:48ch}
+.tp .co{font-size:14px;color:var(--a)}
+.tmeta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:14px;color:rgba(241,233,220,.62)}
+.tmeta .ut{color:var(--a);text-decoration:none;font:600 14px/1 var(--body);border-bottom:1px solid currentColor;padding-bottom:3px}
+.tp h3{font-size:clamp(56px,6.6vw,124px)}
+.tp h3.long{font-size:clamp(44px,4.8vw,88px)}
+.tp .can.fit{background:#f3ead6}.tp .can.fit img{object-fit:contain;padding:6%;box-sizing:border-box}
+.tp .can.pos img{object-position:84% 50%}
+/* the whole menu */
+.menu{display:grid;gap:clamp(28px,4vw,48px);padding-top:clamp(56px,7vw,100px);padding-bottom:clamp(90px,11vw,150px)}
+.mhead{display:grid;gap:16px;max-width:60ch}
+.mhead .lbl{color:#f3b54a}
+.mhead h3{font:400 clamp(44px,5.4vw,92px)/.92 var(--display);letter-spacing:-.012em}
+.mhead h3 em{color:#f3b54a}
+.mhead p{color:var(--soft);font-size:17px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:36px 40px;align-items:start}
+.mg{display:grid;min-width:0}
+.mg h4{font:500 15px/1 var(--nav);letter-spacing:.12em;text-transform:uppercase;color:#f3b54a;padding-bottom:12px;border-bottom:1px solid rgba(241,233,220,.22);margin:0}
+.dr{border-bottom:1px solid rgba(241,233,220,.12)}
+.dr summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0}
+.dr summary::-webkit-details-marker{display:none}
+.dr summary img,.dr .nolab{width:44px;height:44px;border-radius:6px;object-fit:cover;background:#2a2017}
+.dr .nolab{display:block;background:#2a2017 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 353'%3E%3Cpath fill='%23f1e9dc' fill-rule='evenodd' d='M165 0 L330 136 V353 H0 V136 Z M123.5 226 L132 343 H200 L208.5 226 Z'/%3E%3Cpath fill='%23eeb526' d='M123.5 226 H208.5 L200 343 H132 Z'/%3E%3C/svg%3E") center/22px no-repeat}
+.dr .nm{display:grid;gap:4px;min-width:0}
+.dr .nm b{font:400 22px/1.1 var(--display);color:#f1e9dc}
+.dr .nm i,.sm i{font:500 13px/1 var(--sign);font-style:normal;color:#f3b54a;margin-right:8px;letter-spacing:.04em}
+.dr .nm small{font-size:14px;color:var(--soft)}
+.dr .sz{font-size:13px;color:rgba(241,233,220,.55);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.dr .sz::after{content:"+";font:400 20px/1 var(--body);color:#f3b54a;transition:transform .3s}
+.dr[open] .sz::after{transform:rotate(45deg)}
+.dr summary:hover .nm b{color:#f3b54a}
+.dr summary:focus-visible{outline:2px solid #f3b54a;outline-offset:2px}
+.dr .drx{display:grid;gap:10px;padding:0 0 18px 58px;font-size:15px;line-height:1.55;color:rgba(241,233,220,.8)}
+.dr .drx p{margin:0}
+.dr .drx .by,.dr .drx .rt{font-size:13px;color:rgba(241,233,220,.55)}
+.dr .drx a{justify-self:start;color:#f3b54a;font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.sm{list-style:none;margin:0;padding:0}
+.sm li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(241,233,220,.12);font-size:16px;color:#f1e9dc}
+.sm li span:last-child{color:var(--soft);font-size:14px;white-space:nowrap}
+.menu .note{font-size:13px;color:rgba(241,233,220,.5)}
+/* story: how we got here */
+.album{display:grid;gap:clamp(32px,4vw,56px);padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(80px,10vw,140px)}
+.ahead{display:grid;gap:16px}
+.ahead .lbl{color:#a8432a}
+.ahead h3{font:400 clamp(44px,5.4vw,92px)/.92 var(--display);letter-spacing:-.012em;color:#2a1d14;max-width:16ch}
+.ahead h3 em{color:#a8432a}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,28px);counter-reset:tl}
+.tl li{display:grid;gap:12px;align-content:start;min-width:0}
+.tl figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:4px;box-shadow:0 24px 50px -26px rgba(42,29,20,.55)}
+.tl img{width:100%;height:100%;object-fit:cover}
+.tl b{font:400 clamp(24px,2vw,32px)/1.05 var(--display);color:#a8432a;padding-top:6px;border-top:2px solid #a8432a}
+.tl p{margin:0;font-size:16px;line-height:1.55;color:#3d2c20}
+.astrip{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr .8fr;gap:clamp(10px,1.4vw,18px);align-items:end}
+.astrip figure{margin:0;display:grid;gap:8px;min-width:0}
+.astrip img{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;border-radius:3px}
+.astrip figure:nth-child(3) img,.astrip figure:nth-child(5) img{--ar:3/4}
+.astrip figcaption{font-size:13px;color:#65503f}
+.grow .cap p.sig{font:italic 400 clamp(18px,1.6vw,24px)/1.35 var(--display);color:#f3dcb0}
+/* events: photos and every detail */
+.evgal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#5a4a3a transparent}
+.evgal figure{flex:0 0 clamp(220px,24vw,340px);margin:0;display:grid;gap:8px;scroll-snap-align:start}
+.evgal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.evgal figcaption{font-size:13px;color:#c9bba6}
+.evinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;border-top:1px solid rgba(241,233,220,.16);padding-top:clamp(28px,3vw,44px)}
+.evinfo h4{margin:0 0 10px;font:500 15px/1 var(--nav);letter-spacing:.12em;text-transform:uppercase;color:#f3b54a}
+.evinfo p{margin:0;font-size:16px;line-height:1.6;color:#c9bba6}
+.evinfo .sel{color:#f1e9dc;font-weight:500;user-select:all;word-break:break-all}
+@media (max-width:900px){
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .tl li{grid-template-columns:120px minmax(0,1fr);column-gap:16px}
+  .tl figure{grid-row:span 2;aspect-ratio:1}
+  .tl b{border-top:0;padding-top:0}
+  .astrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .astrip figure:nth-child(1){grid-column:span 2}
+  .evinfo{grid-template-columns:minmax(0,1fr)}
+  .taps.swipe .tp .dsc{font-size:15px}
+}
+@media (max-width:900px){.hero .intro{bottom:calc(124px + env(safe-area-inset-bottom,0px))}.hero .credit{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.hero .final{bottom:calc(118px + env(safe-area-inset-bottom,0px))}}
 </style>
 
 <header class="top">
@@ -673,7 +754,7 @@ body{margin:0}
     <div class="final" id="final">
       <div class="copy">
         <h1 class="sr">Hitch up. Stay a while. Casita Brewing Company.</h1>
-        <p>Brewed under this roof, poured at this bar, and a full room most nights. Pull up a stool or book the whole taproom.</p>
+        <p>Brewed under this roof, poured at this bar. Pull up a stool or book the whole taproom.</p>
         <div class="btns"><a class="btn" href="#on-tap">What's on tonight</a><a class="btn ghost" href="#events">Book the taproom</a></div>
       </div>
       <div class="tonight"><b>Music bingo, 7pm</b>Thursday · Sabor Cubano truck from 5</div>
@@ -689,21 +770,25 @@ body{margin:0}
   <div class="tstage" id="tstage">
     <div class="ttrack" id="ttrack">
       <div class="ti" style="--t:#15100c;--a:#f3b54a">
-        <div class="tx"><span class="lbl">On tap · eight lines, brewed a few feet from the bar</span><h2 id="tap-h">What's pouring <em>tonight.</em></h2><p>Eight taps, one at a time. The room takes the colour of whatever's pouring in front of you.</p><span class="hint lbl"><span class="hd">Keep scrolling</span><span class="hm">Swipe</span> to walk the wall →</span></div>
-        <div class="fan" aria-hidden="true"><img src="img/l/double-bogey-dortmunder.jpg" alt=""><img src="img/l/baehive-baklava-milkshake-ipa.jpg" alt=""><img src="img/l/shake-it-up-nitro-stout.jpg" alt=""></div>
+        <div class="tx"><span class="lbl">On tap · brewed a few feet from the bar</span><h2 id="tap-h">What's pouring <em>tonight.</em></h2><p>Eight of Casita's own, one at a time, each with the brewers' notes. The room takes the colour of whatever's pouring in front of you. The whole menu is below.</p><span class="hint lbl"><span class="hd">Keep scrolling</span><span class="hm">Swipe</span> to walk the wall →</span></div>
+        <div class="fan" aria-hidden="true"><img src="img/l/fiesta.jpg" alt=""><img src="img/l/zeitghost.jpg" alt=""><img src="img/l/myb.jpg" alt=""></div>
       </div>
-      <article class="tp" style="--t:#5a4108;--a:#f3c13a"><div class="tx"><span class="num">01 <span>/ 08</span></span><h3>Baehive</h3><p class="sty">Baklava milkshake IPA</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/baehive-baklava-milkshake-ipa.jpg" alt="Baehive can on its honeycomb label art"></div></article>
-      <article class="tp" style="--t:#24494c;--a:#bfe3e3"><div class="tx"><span class="num">02 <span>/ 08</span></span><h3 class="long">A Small Joy That Never Gose Away</h3><p class="sty">Gose</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/a-small-joy-that-never-gose-away.jpg" alt="A Small Joy That Never Gose Away can" loading="lazy"></div></article>
-      <article class="tp" style="--t:#4a2320;--a:#ec7a6c"><div class="tx"><span class="num">03 <span>/ 08</span></span><h3>Singularity: Enigma</h3><p class="sty">Single-hop IPA</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/singularity-single-hop-ipa.jpg" alt="Singularity can" loading="lazy"></div></article>
-      <article class="tp" style="--t:#4f2442;--a:#f0a6cf"><div class="tx"><span class="num">04 <span>/ 08</span></span><h3>Shake It Up</h3><p class="sty">Nitro stout</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/shake-it-up-nitro-stout.jpg" alt="Shake It Up can" loading="lazy"></div></article>
-      <article class="tp" style="--t:#123d5a;--a:#7cc8ee"><div class="tx"><span class="num">05 <span>/ 08</span></span><h3>Double Bogey</h3><p class="sty">Dortmunder lager</p><span class="st"><i></i>On tap</span></div><div class="can"><img src="img/l/double-bogey-dortmunder.jpg" alt="Double Bogey can on its disc-golf label art" loading="lazy"></div></article>
-      <article class="tp" style="--t:#3d3626;--a:#efe3c2"><div class="tx"><span class="num">06 <span>/ 08</span></span><h3 class="long">The Lightest Thing We've Got</h3><p class="sty">Japanese rice lager · 3.8%</p><span class="st"><i></i>On tap</span></div><div class="can none"><b>The Lightest Thing We've Got</b><small>Label art to come</small></div></article>
-      <article class="tp" style="--t:#10393a;--a:#63d0b8"><div class="tx"><span class="num">07 <span>/ 08</span></span><h3>Change Is Inevitable</h3><p class="sty">Kölsch</p><span class="st cond"><i></i>Conditioning</span></div><div class="can"><img src="img/l/change-is-inevitable-kolsch.jpg" alt="Change Is Inevitable can" loading="lazy"></div></article>
-      <article class="tp" style="--t:#24130e;--a:#e39a6a"><div class="tx"><span class="num">08 <span>/ 08</span></span><h3>Querido y Perdido</h3><p class="sty">Imperial stout · 11%</p><span class="st ferm"><i></i>Fermenting</span></div><div class="can none"><b>Querido y Perdido</b><small>Label art to come</small></div></article>
+      <article class="tp" style="--t:#3d3626;--a:#efe3c2"><div class="tx"><span class="num">Tap 01 <span>· 1 of 8</span></span><h3 class="long">The Lightest Thing We&#x27;ve Got</h3><p class="sty">Japanese rice lager · 3.8% ABV</p><p class="dsc">Beer brewed with pilsner malt, flaked rice, and crystal hops.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.56 out of 5 on Untappd · 66 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-the-lightest-thing-we-ve-got/5725014" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can none"><b>The Lightest Thing We&#x27;ve Got</b><small>No label art yet</small></div></article>
+      <article class="tp" style="--t:#4a2414;--a:#e8935a"><div class="tx"><span class="num">Tap 02 <span>· 2 of 8</span></span><h3>Mars the Marzen</h3><p class="sty">Märzen · 6.2% ABV</p><p class="dsc">Mars the Marzen is brewed with Munich, Vienna and pilsner malt and was hopped with Czech Saaz hops. Mars the Marzen is a true Marzen style lager dedicated to the Casita Brew Dog Mars. It’s color is reminescent of Mars’ coat and has the proper malty backbone that is expected with this brew. Cheers for Mars!</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.93 out of 5 on Untappd · 97 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-mars-the-marzen/6431744" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can pos"><img src="img/l/mars.jpg" alt="Mars the Marzen label art" loading="lazy"></div></article>
+      <article class="tp" style="--t:#1f3d14;--a:#a6e063"><div class="tx"><span class="num">Tap 03 <span>· 3 of 8</span></span><h3 class="long">Fiesta Fiesta Lime Lager</h3><p class="sty">Chili beer · 4.5% ABV</p><p class="dsc">Cerveza preparada with Tajin, Lime, Black Pepper, and Chili Peppers.</p><span class="co">Collaboration with Salud Cerveceria</span><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.78 out of 5 on Untappd · 1,938 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-fiesta-fiesta-lime-lager/3886340" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/fiesta.jpg" alt="Fiesta Fiesta Lime Lager label art" loading="lazy"></div></article>
+      <article class="tp" style="--t:#0f3b3b;--a:#5fd3c4"><div class="tx"><span class="num">Tap 05 <span>· 4 of 8</span></span><h3>Zeitghost</h3><p class="sty">American IPA · 5.8% ABV</p><p class="dsc">Zeitghost returns! This West Coast style has the taste of pine with a hint of mint and apricot. Brewed with Chinook and Cascade, Zeitghost packs a hoppy bite with some remorse. Beware the Zeitghost.</p><span class="co">Collaboration with New Anthem Beer Project</span><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.97 out of 5 on Untappd · 841 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-zeitghost/3726815" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/zeitghost.jpg" alt="Zeitghost label art" loading="lazy"></div></article>
+      <article class="tp" style="--t:#272c40;--a:#e7c27a"><div class="tx"><span class="num">Tap 06 <span>· 5 of 8</span></span><h3 class="long">Mountaintop Barrel Aged Belgian Quad</h3><p class="sty">Belgian quadrupel · 14% ABV</p><p class="dsc">Belgian Quad Brewed with a variety of Bohemian and Belgian malts. Aged 8 months in bourbon barrels creating a boozy and rich brew. Mountaintop is a specialty release for this year’s Oktoberfest. Prost!</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 4.25 out of 5 on Untappd · 14 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-mountaintop-barrel-aged-belgian-quad/6923701" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can fit"><img src="img/l/mountaintop.jpg" alt="Mountaintop Barrel Aged Belgian Quad label art" loading="lazy"></div></article>
+      <article class="tp" style="--t:#4d3507;--a:#f0bf45"><div class="tx"><span class="num">Tap 10 <span>· 6 of 8</span></span><h3>Dia De Trigo</h3><p class="sty">Hefeweizen · 6% ABV</p><p class="dsc">Beer brewed with wheat and pilsner malt. Clove and banana are prevalent in its cloudy nature. Hoy es el Dia de Trigo.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.60 out of 5 on Untappd · 50 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-dia-de-trigo/6247335" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/trigo.jpg" alt="Dia De Trigo label art" loading="lazy"></div></article>
+      <article class="tp" style="--t:#4a1620;--a:#f29aa4"><div class="tx"><span class="num">Tap 11 <span>· 7 of 8</span></span><h3>Mind Your Business</h3><p class="sty">Fruited sour · 4.5% ABV</p><p class="dsc">Benjamin Franklin embodied curiosity, wit, and self-made success. an inventor, writer, and statesman who urged unity through his famous “Join, or Die.” This strawberry sour with vanilla reflects that spirit: bright and lively with a smooth, balanced finish. Like Benjamin Franklin himself, it’s a reminder to trust your craft and mind your business.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.65 out of 5 on Untappd · 35 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-mind-your-business/6757677" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can "><img src="img/l/myb.jpg" alt="Mind Your Business label art" loading="lazy"></div></article>
+      <article class="tp" style="--t:#3d3110;--a:#e9cd6f"><div class="tx"><span class="num">Tap 12 <span>· 8 of 8</span></span><h3>Muggle&#x27;s Brew</h3><p class="sty">Hazy IPA · 7.6% ABV</p><p class="dsc">Brewed in the 2026 Class for Potions and Pints at Wizarding Weekend, Muggle’s Brew was an amalgamation of minds to come up with the hopping regime while learning about the magic of brewing. Brewed with Dolcita, Mosaic and Citra, Muggle’s Brew is bold and potent.</p><div class="tmeta"><span class="st"><i></i>On tap</span><span class="rt">Rated 3.68 out of 5 on Untappd · 40 ratings</span><a class="ut" href="https://untappd.com/b/casita-brewing-company-muggle-s-brew/6910614" target="_blank" rel="noopener">More on Untappd ↗</a></div></div><div class="can fit"><img src="img/l/muggles.jpg" alt="Muggle&#x27;s Brew label art" loading="lazy"></div></article>
     </div>
     <div class="trail" id="trail" aria-label="Jump to a tap"></div>
   </div>
-  <div class="tfoot pad"><span>Not on beer tonight? Cider, seltzer, slushies, NA ginger beer, hop water and gluten-free options.</span><span class="note">Tap statuses are samples. The live wall would come from the taproom's tap software.</span></div>
+  <div class="menu pad" id="menu">
+    <div class="mhead"><span class="lbl">The whole menu</span><h3>Every pour, <em>tap by tap.</em></h3><p>Tap a drink for the brewers' notes, its Untappd rating and a link to the full page. Sizes are 9oz and 16oz unless noted.</p></div>
+    <div class="mgrid"><section class="mg"><h4>Lagers &amp; ales</h4><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>1</i>The Lightest Thing We&#x27;ve Got</b><small>Japanese rice lager · 3.8%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Beer brewed with pilsner malt, flaked rice, and crystal hops.</p><span class="rt">Rated 3.56 out of 5 on Untappd · 66 ratings</span><a href="https://untappd.com/b/casita-brewing-company-the-lightest-thing-we-ve-got/5725014" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/fiesta.jpg" alt="" loading="lazy"><span class="nm"><b><i>3</i>Fiesta Fiesta Lime Lager</b><small>Chili beer · 4.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Cerveza preparada with Tajin, Lime, Black Pepper, and Chili Peppers.</p><span class="by">Collaboration with Salud Cerveceria</span><span class="rt">Rated 3.78 out of 5 on Untappd · 1,938 ratings</span><a href="https://untappd.com/b/casita-brewing-company-fiesta-fiesta-lime-lager/3886340" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/fuego.jpg" alt="" loading="lazy"><span class="nm"><b><i>4</i>Fiesta Fiesta del fuego</b><small>American light lager · 4.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>You asked for more heat in Fiesta Fiesta, YOU GOT MORE HEAT IN FIESTA FIESTA! This beer was brewed with Lime, Black Pepper, Tajin, and Chili Peppers. Lime Lager with Heat!</p><span class="rt">Rated 3.88 out of 5 on Untappd · 445 ratings</span><a href="https://untappd.com/b/casita-brewing-company-fiesta-fiesta-del-fuego/4328602" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>IPA</h4><details class="dr"><summary><img src="img/l/zeitghost.jpg" alt="" loading="lazy"><span class="nm"><b><i>5</i>Zeitghost</b><small>American IPA · 5.8%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Zeitghost returns! This West Coast style has the taste of pine with a hint of mint and apricot. Brewed with Chinook and Cascade, Zeitghost packs a hoppy bite with some remorse. Beware the Zeitghost.</p><span class="by">Collaboration with New Anthem Beer Project</span><span class="rt">Rated 3.97 out of 5 on Untappd · 841 ratings</span><a href="https://untappd.com/b/casita-brewing-company-zeitghost/3726815" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/muggles.jpg" alt="" loading="lazy"><span class="nm"><b><i>12</i>Muggle&#x27;s Brew</b><small>Hazy IPA · 7.6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Brewed in the 2026 Class for Potions and Pints at Wizarding Weekend, Muggle’s Brew was an amalgamation of minds to come up with the hopping regime while learning about the magic of brewing. Brewed with Dolcita, Mosaic and Citra, Muggle’s Brew is bold and potent.</p><span class="rt">Rated 3.68 out of 5 on Untappd · 40 ratings</span><a href="https://untappd.com/b/casita-brewing-company-muggle-s-brew/6910614" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Oktoberfest</h4><details class="dr"><summary><img src="img/l/mars.jpg" alt="" loading="lazy"><span class="nm"><b><i>2</i>Mars the Marzen</b><small>Märzen · 6.2%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Mars the Marzen is brewed with Munich, Vienna and pilsner malt and was hopped with Czech Saaz hops. Mars the Marzen is a true Marzen style lager dedicated to the Casita Brew Dog Mars. It’s color is reminescent of Mars’ coat and has the proper malty backbone that is expected with this brew. Cheers for Mars!</p><span class="rt">Rated 3.93 out of 5 on Untappd · 97 ratings</span><a href="https://untappd.com/b/casita-brewing-company-mars-the-marzen/6431744" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/trigo.jpg" alt="" loading="lazy"><span class="nm"><b><i>10</i>Dia De Trigo</b><small>Hefeweizen · 6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Beer brewed with wheat and pilsner malt. Clove and banana are prevalent in its cloudy nature. Hoy es el Dia de Trigo.</p><span class="rt">Rated 3.60 out of 5 on Untappd · 50 ratings</span><a href="https://untappd.com/b/casita-brewing-company-dia-de-trigo/6247335" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/mountaintop.jpg" alt="" loading="lazy"><span class="nm"><b><i>6</i>Mountaintop Barrel Aged Belgian Quad</b><small>Belgian quadrupel · 14%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>Belgian Quad Brewed with a variety of Bohemian and Belgian malts. Aged 8 months in bourbon barrels creating a boozy and rich brew. Mountaintop is a specialty release for this year’s Oktoberfest. Prost!</p><span class="rt">Rated 4.25 out of 5 on Untappd · 14 ratings</span><a href="https://untappd.com/b/casita-brewing-company-mountaintop-barrel-aged-belgian-quad/6923701" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Red, brown &amp; stout</h4><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>7</i>Variance: VAR-001</b><small>Imperial stout · 9.4%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>A bold, stripped-down imperial stout—rich roast, dark chocolate, and a smooth, warming finish. Full-bodied, balanced, and brewed to let the stout speak for itself.</p><span class="rt">Rated 3.80 out of 5 on Untappd · 24 ratings</span><a href="https://untappd.com/b/casita-brewing-company-variance-var-001/6392897" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>8</i>Beholder</b><small>Traditional bock · 6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Made with NC malts from Epiphany and traditional german hops, this bock is best enjoyed with friends. In collaboration with our good friends from Tarboro Brewing Company, Timber Waters Brewing and Duck Rabbit, this bock is a tribute to eastern NC brewing and Duck Rabbit Brewing. Beholder is specifically a nod to Duck Rabbit’s logo and concept. Beauty is in the eye of the beholder.</p><span class="by">Collaboration with Tarboro Brewing Company</span><span class="rt">Rated 3.85 out of 5 on Untappd · 22 ratings</span><a href="https://untappd.com/b/casita-brewing-company-beholder/6739037" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Sours</h4><details class="dr"><summary><img src="img/l/myb.jpg" alt="" loading="lazy"><span class="nm"><b><i>11</i>Mind Your Business</b><small>Fruited sour · 4.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Benjamin Franklin embodied curiosity, wit, and self-made success. an inventor, writer, and statesman who urged unity through his famous “Join, or Die.” This strawberry sour with vanilla reflects that spirit: bright and lively with a smooth, balanced finish. Like Benjamin Franklin himself, it’s a reminder to trust your craft and mind your business.</p><span class="rt">Rated 3.65 out of 5 on Untappd · 35 ratings</span><a href="https://untappd.com/b/casita-brewing-company-mind-your-business/6757677" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Cider, seltzer &amp; tea</h4><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b><i>9</i>The T In Wilson Hard Peach Tea</b><small>Hard seltzer · 5.2%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Sweet peach tea with a touch of brewery magic</p><span class="rt">Rated 3.89 out of 5 on Untappd · 27 ratings</span><a href="https://untappd.com/b/casita-brewing-company-the-t-in-wilson-hard-peach-tea/6311601" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><ul class="sm"><li><span><i>13</i>Cherry Tree</span><span>12oz</span></li></ul><details class="dr"><summary><img src="img/l/flatrock.jpg" alt="" loading="lazy"><span class="nm"><b><i>16</i>Semi-Dry Apple Cider</b><small>Dry cider · 6%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Semi-Dry Apple Cider</p><span class="by">Flat Rock Cider Company · Flat Rock, NC</span><span class="rt">Rated 3.53 out of 5 on Untappd · 1,186 ratings</span><a href="https://untappd.com/b/flat-rock-cider-company-semi-dry-apple/2784112" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section><section class="mg"><h4>Wine</h4><ul class="sm"><li><span>Chardonnay</span><span>9oz</span></li><li><span>Pinot Grigio</span><span>9oz</span></li><li><span><i>15</i>Prosecco, Vivissimo Vino Frizzante</span><span>9oz</span></li><li><span>Red blend</span><span>9oz</span></li><li><span>Riesling Spätlese</span><span>9oz</span></li><li><span>Rosé</span><span>9oz</span></li></ul></section><section class="mg"><h4>Cocktails</h4><ul class="sm"><li><span><i>14</i>Casitarita</span><span>16oz · $11</span></li><li><span>Mimosa</span><span></span></li><li><span>A&amp;B mixed drink</span><span>$8</span></li><li><span>Cocktail of the month</span><span>$10</span></li></ul></section><section class="mg"><h4>Slushies</h4><ul class="sm"><li><span>Slushie, non-alcoholic</span><span>9oz · 16oz</span></li><li><span>Sparkling Slush, with prosecco</span><span>16oz</span></li><li><span>Royal Slush, with liquor</span><span>16oz · $10</span></li></ul></section><section class="mg"><h4>Flights</h4><ul class="sm"><li><span>Beer flight</span><span>$12</span></li></ul></section><section class="mg"><h4>On deck · coming soon</h4><details class="dr"><summary><img src="img/l/conductor.jpg" alt="" loading="lazy"><span class="nm"><b>The Faithful Conductor</b><small>Imperial stout, barrel-aged · 11.2%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>Guided by faith in God and the North Star, Harriet Tubman led hundreds of slaves to freedom and helped ignite the abolitionist cause. Later, she fought for women’s suffrage with the same conviction that carried her through the darkness. “The Faithful Conductor” honors her courage and grace—an Apple Brandy &amp; Bourbon Barrel-Aged Imperial Stout layered with dark cocoa, toasted oak, and apple tartness, balanced in strength, depth, and enduring spirit that still lights the way.</p><span class="rt">Rated 3.95 out of 5 on Untappd · 105 ratings</span><a href="https://untappd.com/b/casita-brewing-company-the-faithful-conductor/6470945" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/mre.jpg" alt="" loading="lazy"><span class="nm"><b>MRE: Menu 09 Marshmallow Hazelnut Crunch</b><small>Imperial stout · 13.1%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>A pastry stout loaded with creamy marshmallow, nutty hazelnut, rich chocolate and those flaky melt in your mouth wafers. Cheers! MRE is our line of Mini-Rotating-Experiment non-barrel aged stout beers.</p><span class="by">Forgotten Road Ales · Graham, NC</span><span class="rt">Rated 4.28 out of 5 on Untappd · 11 ratings</span><a href="https://untappd.com/b/forgotten-road-ales-mre-menu-09-marshmallow-hazelnut-crunch/7686665" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><img src="img/l/tarboro.jpg" alt="" loading="lazy"><span class="nm"><b>Tarboroughaus</b><small>Munich dunkel lager · 5.5%</small></span><span class="sz">9oz · 16oz</span></summary><div class="drx"><p>Meet the Tarboroughaus Dunkel Lager! Deep brown, topped with creamy, tan head, this rich malty lager has aromas of caramel, hazelnut and chocolate that last throughout the finish. Brewed with bartender Andy Harding, this lager is still surprisingly light in character and a great addition to any Fall lineup. Prost!</p><span class="by">Tarboro Brewing Company · Tarboro, NC</span><span class="rt">Rated 3.77 out of 5 on Untappd · 279 ratings</span><a href="https://untappd.com/b/tarboro-brewing-company-tarboroughaus/3507981" target="_blank" rel="noopener">More on Untappd ↗</a></div></details><details class="dr"><summary><span class="nolab" aria-hidden="true"></span><span class="nm"><b>Barrel Aged Querido Y Perdido (2026)</b><small>Imperial stout, barrel-aged · 13%</small></span><span class="sz">9oz</span></summary><div class="drx"><p>Imperial Stout conditioned on cacao nibs, vanilla, cinnamon and chili peppers. Then aged in bourbon barrels. This is a 12 month barreled blend of two different bourbon barrels.</p><span class="rt">Rated 4.33 out of 5 on Untappd · 16 ratings</span><a href="https://untappd.com/b/casita-brewing-company-barrel-aged-querido-y-perdido-2026/7674158" target="_blank" rel="noopener">More on Untappd ↗</a></div></details></section></div>
+    <span class="note">From Casita's Untappd menu, updated November 27, 2026. On the live site this list would update itself from Untappd.</span>
+  </div>
 </section>
 
 <section class="ch wk" id="week" aria-labelledby="tonight-h">
@@ -719,7 +804,7 @@ body{margin:0}
       <li data-day="2" data-sub="Every Tuesday, hosted by Ethan Barry. Family friendly, prizes for the winners, $3 off 4-packs." tabindex="0" role="button" aria-pressed="false"><span class="d">Tue</span><span>Trivia night</span><span class="tm">7pm</span></li>
       <li data-day="3" data-sub="Tiles out from 3 to 10, free to play. $5 glasses of wine." tabindex="0" role="button" aria-pressed="false"><span class="d">Wed</span><span>Mahjong free play</span><span class="tm">3pm</span></li>
       <li data-day="4" data-sub="Stock the fridge: $3 off 4-packs to take home." tabindex="0" role="button" aria-pressed="false"><span class="d">Thu</span><span>$3 off 4-packs</span><span class="tm">3pm</span></li>
-      <li data-day="5" data-sub="A band most Friday nights, plus $10 beer flights." tabindex="0" role="button" aria-pressed="false"><span class="d">Fri</span><span>Live music</span><span class="tm">7pm</span></li>
+      <li data-day="5" data-sub="A band on Friday night, plus $10 beer flights." tabindex="0" role="button" aria-pressed="false"><span class="d">Fri</span><span>Live music</span><span class="tm">7pm</span></li>
       <li data-day="6" data-sub="Open at noon. A band in the evening, often a food truck out front." tabindex="0" role="button" aria-pressed="false"><span class="d">Sat</span><span>Live music</span><span class="tm">7pm</span></li>
       <li data-day="0" data-sub="Run or walk, any pace. Live music 3 to 5, open 1 to 7." tabindex="0" role="button" aria-pressed="false"><span class="d">Sun</span><span>Run club</span><span class="tm">1pm</span></li>
     </ol>
@@ -750,10 +835,27 @@ body{margin:0}
     <span class="lbl">The family</span>
     <p id="mani">The building went up in the early 1900s, across from what's now the Vollis Simpson Whirligig Park. Steve came to brewing from wastewater engineering. His son Eric brews with a fermentation science degree from App State. Rebecca runs the room, the calendar and every private event. <em>Since December 2024, it's been the Barry family's.</em></p>
   </div>
+  <div class="album pad">
+    <div class="ahead"><span class="lbl">How we got here</span><h3>Decades of road trips, <em>then a brewery.</em></h3></div>
+    <ol class="tl">
+      <li><figure><img src="img/s/couple.jpg" alt="Becky and Steve smiling with a beer at a brewery" loading="lazy"></figure><b>Texas</b><p>Becky and Steve met in college, just off the Texas A&amp;M campus. Becky's love of beer started young, watching her dad tap a keg after mowing in the Texas heat. Steve's hook was the science.</p></li>
+      <li><figure><img src="img/s/boys.jpg" alt="An old photo of two little boys sitting in the grass" loading="lazy"></figure><b>The coast, then the boys</b><p>A shaky-kneed proposal on a pier in Kill Devil Hills. Then Florida, Becky in nutrition and Steve in wastewater treatment. Ethan was born in Tampa, Eric in Alabama.</p></li>
+      <li><figure><img src="img/s/festival.jpg" alt="Two of the family holding tasters at an outdoor beer festival" loading="lazy"></figure><b>Wilson, 2003</b><p>They settled in Wilson, started businesses, coached and taught, and never missed a chance to visit breweries across the Carolinas.</p></li>
+      <li><figure><img src="img/s/cantoast.jpg" alt="A young man raising a can outside the Casita Brewing sign at dusk" loading="lazy"></figure><b>Casita opens, 2020</b><p>Ryan and Mahalia Witter-Merithew opened Casita Brewing downtown. For the family, it felt like home from day one.</p></li>
+      <li><figure><img src="img/s/brewhouse.jpg" alt="Two brewers in Casita's brewhouse beside the steel tanks" loading="lazy"></figure><b>Carrying it forward</b><p>When Mahalia decided to sell, they stepped in. Becky brings the beer joy, Steve the technical side, and Eric, with a chemistry degree and a fermentation science minor from App State, runs the brewhouse.</p></li>
+    </ol>
+    <div class="astrip">
+      <figure><img src="img/s/flowers.jpg" alt="The family together in front of a flowering bush" loading="lazy"><figcaption>The family</figcaption></figure>
+      <figure><img src="img/s/brewhouse2.jpg" alt="Brewers at work among the tanks" loading="lazy"><figcaption>Brew day</figcaption></figure>
+      <figure><img src="img/s/suits.jpg" alt="Becky with two of the family dressed up in suits" loading="lazy"><figcaption>Dressed up for a big day</figcaption></figure>
+      <figure><img src="img/s/lawn.jpg" alt="Becky and Steve on the grass at an outdoor event" loading="lazy"><figcaption>Out on the lawn</figcaption></figure>
+      <figure><img src="img/s/portrait.jpg" alt="A smiling young man in a Casita cap in the brewery" loading="lazy"><figcaption>In the brewhouse</figcaption></figure>
+    </div>
+  </div>
   <div class="grow" id="grow">
     <div class="gs">
       <figure><img src="img/family.jpg" alt="The Barry family outdoors at sunset" loading="lazy"><div class="veil"></div></figure>
-      <div class="cap" id="gcap"><h3>Welcome to the family. <em>We saved you a seat.</em></h3><p>Pull up a stool at the bar and ask what's fermenting next.</p></div>
+      <div class="cap" id="gcap"><h3>Welcome to the family. <em>We saved you a seat.</em></h3><p class="sig">—Becky (our New England Single IPA), Steve (Barrel-Aged Imperial Stout), and Eric (Hefeweizen)</p></div>
     </div>
   </div>
 </section>
@@ -783,14 +885,14 @@ body{margin:0}
   </div>
   <div class="evpanel pad">
     <div class="evterms">
-      <div><b>139</b><span>guests, the whole place</span></div>
-      <div><b>$100</b><span>an hour, per space</span></div>
+      <div><b>139</b><span>guests across the taproom, brewery and beer garden</span></div>
+      <div><b>$100</b><span>an hour, taproom or beer garden</span></div>
+      <div><b>$200</b><span>an hour for both</span></div>
       <div><b>$1,500</b><span>for the full day</span></div>
-      <div><b>$300</b><span>bar minimum</span></div>
     </div>
     <div class="evbody">
       <div class="evcopy">
-        <p>Birthdays, rehearsal dinners, team nights and morning meetings before we open. Our beer, your guest list. The beverage trailer can come to you, too.</p>
+        <p>Weddings, rehearsal dinners, reunions, fundraisers, team retreats and morning meetings before we open. Our beer, your guest list.</p>
         <p class="who">Rebecca runs every private event. Three quick questions and she'll take it from there.</p>
       </div>
       <form class="steps" id="steps" novalidate>
@@ -813,6 +915,15 @@ body{margin:0}
         </div>
         <div class="step" data-s="4"><p class="done" id="doneText">Thanks. On the live site this goes straight to Rebecca.</p><span class="note">Demo: nothing was sent.</span></div>
       </form>
+    </div>
+    <div class="evgal" aria-label="Events at Casita"><figure><img src="img/e/dinner.jpg" alt="Dinner tables set in the taproom" loading="lazy"><figcaption>Dinner in the taproom</figcaption></figure><figure><img src="img/e/ceremony.jpg" alt="Wooden benches set out for a ceremony in the beer garden" loading="lazy"><figcaption>A ceremony in the beer garden</figcaption></figure><figure><img src="img/e/tent.jpg" alt="A white tent full of guests on the lawn at dusk" loading="lazy"><figcaption>A tent on the lawn</figcaption></figure><figure><img src="img/e/sunflowers.jpg" alt="Tables with sunflowers under the barrel wall" loading="lazy"><figcaption>Sunflowers on every table</figcaption></figure><figure><img src="img/e/mrs.jpg" alt="Two etched pint glasses with sunflowers behind them" loading="lazy"><figcaption>Glasses for the couple</figcaption></figure><figure><img src="img/e/whitetables.jpg" alt="White linens and lanterns in the taproom" loading="lazy"><figcaption>White linens</figcaption></figure><figure><img src="img/e/board.jpg" alt="Flowers by the tap board with a welcome message" loading="lazy"><figcaption>A welcome on the board</figcaption></figure><figure><img src="img/e/settings.jpg" alt="Place settings with greenery and flowers" loading="lazy"><figcaption>Set for dinner</figcaption></figure><figure><img src="img/e/watchparty.jpg" alt="A crowd in the taproom under a Wilson Tobs banner" loading="lazy"><figcaption>A Wilson Tobs night</figcaption></figure><figure><img src="img/e/garden.jpg" alt="Tents up in the beer garden by the brick wall" loading="lazy"><figcaption>Tents in the beer garden</figcaption></figure><figure><img src="img/e/dusk.jpg" alt="Candlelit tables by the big windows at dusk" loading="lazy"><figcaption>Candles at dusk</figcaption></figure><figure><img src="img/e/growler.jpg" alt="A growler of flowers as a table centerpiece" loading="lazy"><figcaption>Growler centerpieces</figcaption></figure></div>
+    <div class="evinfo">
+      <div><h4>Small groups</h4><p>Twenty or fewer? Saving tables is free. Email <b class="sel">casitabrewingco@gmail.com</b> 48 hours ahead with your group's name, how many seats, and taproom or beer garden. Tables are held for 15 minutes.</p></div>
+      <div><h4>Bar and staff</h4><p>A $300 bar minimum per event, plus 20% gratuity. Staff are $10 an hour each, two at minimum, and full-day events are staffed the whole day.</p></div>
+      <div><h4>Food and drink</h4><p>Beer, wine, cider, seltzer, slushies, cocktails and NA drinks. No kitchen: Casita works with local food trucks and caterers, or bring your own food. No outside drinks, except for dietary needs.</p></div>
+      <div><h4>The beverage trailer</h4><p>Comes with a beer garden rental: six beer taps plus wine and cocktails, with a $100 cleaning fee. A custom drink menu needs two weeks' notice.</p></div>
+      <div><h4>Booking</h4><p>Ask 30 days ahead. A $100 deposit, due 14 days before and non-refundable, goes toward the rental. Fridays, Saturdays and big weekends like the Whirligig Festival, Warbirds games and concerts may not be available.</p></div>
+      <div><h4>Extras</h4><p>Morning meetings before the noon opening. Extra restrooms, tents, tables, chairs or a stage through trusted local vendors. Planning a surprise? Rebecca loves that kind of thing: <b class="sel">rebecca@casitabrews.com</b></p></div>
     </div>
   </div>
 </section>
@@ -844,7 +955,7 @@ body{margin:0}
   <div class="pad vsknow">
     <h3>Before <em>you go.</em></h3>
     <dl>
-      <div><dt>Food</dt><dd>No kitchen. Most nights there's a food truck out front, and you can bring your own.</dd></div>
+      <div><dt>Food</dt><dd>No kitchen. There's often a food truck out front, and you can bring your own.</dd></div>
       <div><dt>Dogs</dt><dd>Welcome. Mars, the taproom dog, will probably say hello.</dd></div>
       <div><dt>Kids</dt><dd>Welcome in the beer garden with their grown-ups.</dd></div>
       <div><dt>Social district</dt><dd>Ask for a social district cup and take it over to the whirligigs.</dd></div>
@@ -1059,14 +1170,14 @@ body{margin:0}
     .to('#flip .w1', {rotationX:90, opacity:0, duration:.025, ease:'power2.in'}, 1.26)
     .to(flip, {width:function(){ return G.fw[2]; }, duration:.04, ease:'power2.inOut'}, 1.26)
     .fromTo('#flip .w2', {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.025, ease:'power2.out'}, 1.28)
-  // 1.33–1.37 · and finishes on CASITA
-    .to('#flip .w2', {rotationX:90, opacity:0, duration:.025, ease:'power2.in'}, 1.33)
-    .to(flip, {width:function(){ return G.fw[0]; }, duration:.04, ease:'power2.inOut'}, 1.33)
-    .fromTo('#flip .w0', {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.025, ease:'power2.out'}, 1.35)
+  // 1.31–1.42 · and finishes on CASITA, held a beat before the way in
+    .to('#flip .w2', {rotationX:90, opacity:0, duration:.025, ease:'power2.in'}, 1.31)
+    .to(flip, {width:function(){ return G.fw[0]; }, duration:.04, ease:'power2.inOut'}, 1.31)
+    .fromTo('#flip .w0', {rotationX:-90, opacity:0}, {rotationX:0, opacity:1, duration:.025, ease:'power2.out'}, 1.33)
   // 1.38–1.47 · the way in
-    .fromTo('#final', {opacity:0, y:30}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, 1.38)
-    .to('.rail', {opacity:0, duration:.03}, 1.37)
-    .to({}, {duration:.04}, 1.43);
+    .fromTo('#final', {opacity:0, y:30}, {opacity:1, y:0, duration:.05, ease:'power2.out'}, 1.42)
+    .to('.rail', {opacity:0, duration:.03}, 1.41)
+    .to({}, {duration:.08}, 1.47);
 
   // Smooth scroll on desktop pointers only
   if (window.Lenis && window.matchMedia('(pointer:fine)').matches){
